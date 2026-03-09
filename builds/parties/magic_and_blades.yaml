@@ -1,8 +1,0 @@
-name: "Magic & Blades"
-description: "2 magic damage + 1 physical assassin + 1 ranger/druid — strong CC, versatile damage, great party sustain"
-
-members:
-  Lohse: stormchaser.yaml
-  Adelliah: ranger_druid.yaml
-  Sebille: assassin.yaml
-  Fane: necro_pyro.yaml

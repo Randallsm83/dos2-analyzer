@@ -1,0 +1,28 @@
+# Example party composition — copy this file and customize for your party.
+#
+# Each member maps a character name (as it appears in your save) to a build
+# file from the builds/ directory. Available builds:
+#
+#   assassin.yaml          — Finesse dual-dagger backstabber
+#   blood_mage.yaml        — Intelligence necro/hydro caster
+#   blood_mage_undead.yaml — Undead variant of blood mage
+#   eternal_warrior.yaml   — Strength two-handed warfare
+#   necro_pyro.yaml        — Intelligence necro/pyro hybrid
+#   pyro_geo_mage.yaml     — Intelligence pyro/geo caster
+#   ranger.yaml            — Finesse ranged physical DPS
+#   ranger_druid.yaml      — Finesse ranger/geo/hydro hybrid
+#   stormchaser.yaml       — Intelligence aero/hydro mage
+#   summoner.yaml          — Intelligence summoner/support
+#   tidalist.yaml          — Intelligence hydro/aero hybrid
+#
+# Usage:
+#   dos2-analyzer --party builds/parties/my_party.yaml --save QuickSave --html auto
+
+name: "My Party"
+description: "Describe your party strategy here"
+
+members:
+  Ifan: eternal_warrior.yaml
+  Lohse: stormchaser.yaml
+  Sebille: assassin.yaml
+  Fane: summoner.yaml

@@ -11,6 +11,8 @@ build/
 # Generated reports (root-level analysis output)
 /*.html
 character_reports/
+builds/parties/*
+!builds/parties/example.yaml
 
 # IDE
 .vscode/
