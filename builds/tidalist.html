@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tidalist Build | Divinity: Original Sin 2</title>
+    <style>
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --accent: #e94560;
+            --accent-secondary: #533483;
+            --text-primary: #eaeaea;
+            --text-secondary: #a0a0a0;
+            --gold: #f4c430;
+            --green: #4ecca3;
+            --blue: #00d9ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .build-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+        }
+
+        .stat-card h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--accent-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2::before {
+            content: "◆";
+            color: var(--gold);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .priority-list {
+            list-style: none;
+        }
+
+        .priority-list li {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border-left: 3px solid var(--green);
+        }
+
+        .priority-list .number {
+            background: var(--accent);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .priority-list .content {
+            flex: 1;
+        }
+
+        .priority-list .name {
+            font-weight: bold;
+            color: var(--blue);
+        }
+
+        .priority-list .target {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .priority-list .desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .talent-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .talent-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .talent-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .talent-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-secondary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .talent-name {
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .talent-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .skills-section h4 {
+            color: var(--blue);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skills-section h4:first-child {
+            margin-top: 0;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--accent-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+        }
+
+        .skill-tag.core {
+            background: var(--accent);
+            font-weight: bold;
+        }
+
+        .playstyle-box {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--accent-secondary) 100%);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .turn-example {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .turn-example h4 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .equip-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .equip-item .type {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .equip-item .name {
+            color: var(--gold);
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .equip-item .stats {
+            color: var(--green);
+            font-size: 0.9rem;
+        }
+
+        .equip-item .notes {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .tip-box {
+            background: linear-gradient(90deg, rgba(78, 204, 163, 0.1), transparent);
+            border-left: 4px solid var(--green);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .tip-box strong {
+            color: var(--green);
+        }
+
+        .warning-box {
+            background: linear-gradient(90deg, rgba(233, 69, 96, 0.1), transparent);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .warning-box strong {
+            color: var(--accent);
+        }
+
+        .synergy-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .synergy-card p {
+            margin-bottom: 0.5rem;
+        }
+
+        .notes-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .notes-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .notes-list li::before {
+            content: "▸";
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--accent-secondary);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tidalist</h1>
+        </header>
+        <div class="build-overview">
+            <div class="stat-card">
+                <h3>Race</h3>
+                <div class="value">Lizard</div>
+            </div>
+            <div class="stat-card">
+                <h3>Starting Class</h3>
+                <div class="value">Enchanter</div>
+            </div>
+            <div class="stat-card">
+                <h3>Primary Attribute</h3>
+                <div class="value">Intelligence</div>
+            </div>
+        </div>
+        <section>
+            <h2>Why This Build Works</h2>
+            <div class="card">
+                <p>The Tidalist is the dedicated healer and magic armour support of DOS2. Hydrosophist
+scales both healing output AND water/ice damage, making this the only school where
+your support spells and damage spells scale from the same stat. Armour of Frost is
+the best defensive spell in the game (restores magic armour AND cleanses CC), while
+Restoration and Healing Ritual keep the party alive. On offense, the Tidalist freezes
+and chills enemies, pairs with Aerotheurge for devastating water+lightning combos,
+and provides Rain for surface control. Five-Star Diner makes food healing insanely
+strong. Lizard is solid for the extra fire resistance helping a squishy mage, but
+any race works.</p><br>
+            </div>
+        </section>
+        <section>
+            <h2>Attributes</h2>
+            <div class="card">
+                <ul class="priority-list">
+                    <li>
+                        <span class="number">1</span>
+                        <div class="content">
+                            <span class="name">Intelligence</span>
+                            <span class="target">→ 40</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">2</span>
+                        <div class="content">
+                            <span class="name">Memory</span>
+                            <span class="target">→ As needed</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">3</span>
+                        <div class="content">
+                            <span class="name">Wits</span>
+                            <span class="target">→ Dump remaining</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">4</span>
+                        <div class="content">
+                            <span class="name">Constitution</span>
+                            <span class="target">→ As needed</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section>
+            <h2>Abilities (Priority Order)</h2>
+            <div class="card">
+                <ul class="priority-list">
+                    <li>
+                        <span class="number">1</span>
+                        <div class="content">
+                            <span class="name">Hydrosophist</span>
+                            <span class="target">→ Max</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">2</span>
+                        <div class="content">
+                            <span class="name">Aerotheurge</span>
+                            <span class="target">→ 3</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">3</span>
+                        <div class="content">
+                            <span class="name">Warfare</span>
+                            <span class="target">→ Dump remaining</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">4</span>
+                        <div class="content">
+                            <span class="name">Necromancer</span>
+                            <span class="target">→ 2</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">5</span>
+                        <div class="content">
+                            <span class="name">Geomancer</span>
+                            <span class="target">→ 1</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">6</span>
+                        <div class="content">
+                            <span class="name">Scoundrel</span>
+                            <span class="target">→ 1</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section>
+            <h2>Talents</h2>
+            <div class="card">
+                <div class="talent-grid">
+                    <div class="talent-item">
+                        <div class="talent-icon">⭐</div>
+                        <div>
+                            <div class="talent-name">Five-Star Diner</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🔮</div>
+                        <div>
+                            <div class="talent-name">Savage Sortilege</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🛡️</div>
+                        <div>
+                            <div class="talent-name">Living Armour</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🌊</div>
+                        <div>
+                            <div class="talent-name">Elemental Affinity</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🧠</div>
+                        <div>
+                            <div class="talent-name">Mnemonic</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">📈</div>
+                        <div>
+                            <div class="talent-name">Bigger and Better</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Skills</h2>
+            <div class="two-column">
+                <div class="card skills-section">
+                    <h4>Core Skills</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag core">Restoration</span>
+                        <span class="skill-tag core">Armour of Frost</span>
+                        <span class="skill-tag core">Healing Ritual</span>
+                        <span class="skill-tag core">Rain</span>
+                        <span class="skill-tag core">Hail Strike</span>
+                        <span class="skill-tag core">Winter Blast</span>
+                        <span class="skill-tag core">Ice Fan</span>
+                        <span class="skill-tag core">Mass Cleanse Wounds</span>
+                    </div>
+                </div>
+                <div class="card skills-section">
+                    <h4>Optional / Situational</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag">Deep Freeze</span>
+                        <span class="skill-tag">Global Cooling</span>
+                        <span class="skill-tag">Cryotherapy</span>
+                        <span class="skill-tag">Ice Breaker</span>
+                        <span class="skill-tag">Soothing Cold</span>
+                        <span class="skill-tag">Healing Tears</span>
+                        <span class="skill-tag">Teleportation</span>
+                        <span class="skill-tag">Nether Swap</span>
+                        <span class="skill-tag">Fortify</span>
+                        <span class="skill-tag">Mend Metal</span>
+                        <span class="skill-tag">Bone Cage</span>
+                        <span class="skill-tag">Living on the Edge</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Playstyle</h2>
+            <div class="playstyle-box">
+                <div class="turn-example">
+                    <h4>Support Opener</h4>
+                    <p>Armour of Frost on the most vulnerable ally → Restoration on anyone
+at low HP → Rain (creates water surface for combos and EA activation).
+Stand in water for Elemental Affinity — all Hydro spells cost 1 less AP.
+With EA active, Restoration costs only 1 AP.</p>
+                </div>
+                <div class="turn-example">
+                    <h4>Freeze Turn</h4>
+                    <p>Rain to create water surfaces → Ice Fan (1 AP with EA, freezes enemies
+in water) → Hail Strike → Winter Blast. Frozen enemies can&#x27;t act for
+1 turn. Global Cooling chills everyone nearby. Chain freezes with
+Deep Freeze on priority targets.</p>
+                </div>
+                <div class="turn-example">
+                    <h4>Emergency Turn</h4>
+                    <p>Mass Cleanse Wounds (heals + removes negative statuses from all nearby
+allies) → Armour of Frost on CC&#x27;d ally → Living on the Edge on someone
+about to die → Cryotherapy to restore magic armour by consuming frozen
+status. This build keeps the party standing through anything.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Equipment</h2>
+            <div class="card">
+                <div class="equipment-grid">
+                    <div class="equip-item">
+                        <div class="type">Weapon</div>
+                        <div class="name">Wand + Shield (Intelligence)</div>
+                        <div class="stats">+Intelligence, +Hydrosophist, +Constitution</div>
+                        <div class="notes">Shield provides survivability — a dead healer heals nobody. Water wand preferred.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Armor</div>
+                        <div class="name">Intelligence Robes</div>
+                        <div class="stats">+Intelligence, +Hydrosophist, +Constitution, +Memory</div>
+                        <div class="notes">Max Hydro on gear — it scales both healing AND damage. Memory for more skills.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Helmet</div>
+                        <div class="name">Intelligence Hat</div>
+                        <div class="stats">+Intelligence, +Hydrosophist, +Memory</div>
+                        <div class="notes">Memory is important — healers need lots of memorized skills.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Accessories</div>
+                        <div class="name">Rings/Amulet with +Hydrosophist</div>
+                        <div class="stats">+Intelligence, +Hydrosophist, +Constitution, +Initiative</div>
+                        <div class="notes">Going early in turn order lets you heal/cleanse before allies take more hits.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Boots</div>
+                        <div class="name">Intelligence Boots</div>
+                        <div class="stats">+Intelligence, +Movement Speed, +Hydrosophist</div>
+                        <div class="notes">Movement speed for reaching allies who need healing.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Party Synergy</h2>
+            <div class="synergy-card">
+                <p>The Tidalist is the glue that holds any party together. Armour of Frost protects
+the Eternal Warrior and Assassin from magical CC in the early turns. Restoration
+keeps everyone topped off. Rain creates water surfaces that the Stormchaser can
+electrify for stuns, and the Summoner can use for water Incarnate. The Tidalist
+can also freeze enemies to set up physical damage combos (frozen enemies have
+reduced physical armour when shattered). Works in both physical and magic parties.</p>
+            </div>
+        </section>
+        <section>
+            <h2>Tips</h2>
+            <div class="tip-box">
+                <strong>Tip:</strong> Armour of Frost is the best spell in the game — it restores magic armour AND removes frozen/stunned/shocked/etc.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Five-Star Diner doubles food/potion effects. A dinner roll that heals 500 HP now heals 1000. This is absurdly efficient.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Living Armour converts 35% of healing into magic armour — with high Hydro healing, your magic armour is always full.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Elemental Affinity in water makes Restoration cost 1 AP — you can heal twice per turn easily.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Hydrosophist scales BOTH healing and ice damage — unlike other schools, your support and damage share a stat.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Rain extinguishes fire — use it to save allies burning in Pyro mage fire surfaces.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Healing Ritual bounces between allies — position your party close together for maximum value.
+            </div>
+        </section>
+        <section>
+            <h2>Warnings</h2>
+            <div class="warning-box">
+                <strong>Warning:</strong> Don&#x27;t neglect your own damage. Pure healing with no damage makes fights take too long.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Rain creates water surfaces that enemies can electrify too — be aware of enemy Aerotheurge users.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Freezing enemies makes them immune to further water/ice damage while frozen — don&#x27;t waste ice spells on frozen targets.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> This build is very Memory-hungry. Plan your skill bar carefully and consider Mnemonic talent.
+            </div>
+        </section>
+        <section>
+            <h2>Build Notes</h2>
+            <div class="card">
+                <ul class="notes-list">
+                    <li>Core identity: dedicated healer and magic armour support with ice damage and CC</li>
+                    <li>Hydrosophist is the only school that scales both healing and damage identically</li>
+                    <li>Five-Star Diner + food buffs = practically free full heals every fight</li>
+                    <li>The party member everyone takes for granted until they&#x27;re not there</li>
+                </ul>
+            </div>
+        </section>
+        <footer>
+            <p>Tidalist</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Divinity: Original Sin 2</p>
+        </footer>
+    </div>
+</body>
+</html>

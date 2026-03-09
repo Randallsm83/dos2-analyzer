@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Mage (Undead) Build | Divinity: Original Sin 2</title>
+    <style>
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --accent: #e94560;
+            --accent-secondary: #533483;
+            --text-primary: #eaeaea;
+            --text-secondary: #a0a0a0;
+            --gold: #f4c430;
+            --green: #4ecca3;
+            --blue: #00d9ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .build-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+        }
+
+        .stat-card h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--accent-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2::before {
+            content: "◆";
+            color: var(--gold);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .priority-list {
+            list-style: none;
+        }
+
+        .priority-list li {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border-left: 3px solid var(--green);
+        }
+
+        .priority-list .number {
+            background: var(--accent);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .priority-list .content {
+            flex: 1;
+        }
+
+        .priority-list .name {
+            font-weight: bold;
+            color: var(--blue);
+        }
+
+        .priority-list .target {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .priority-list .desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .talent-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .talent-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .talent-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .talent-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-secondary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .talent-name {
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .talent-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .skills-section h4 {
+            color: var(--blue);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skills-section h4:first-child {
+            margin-top: 0;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--accent-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+        }
+
+        .skill-tag.core {
+            background: var(--accent);
+            font-weight: bold;
+        }
+
+        .playstyle-box {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--accent-secondary) 100%);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .turn-example {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .turn-example h4 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .equip-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .equip-item .type {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .equip-item .name {
+            color: var(--gold);
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .equip-item .stats {
+            color: var(--green);
+            font-size: 0.9rem;
+        }
+
+        .equip-item .notes {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .tip-box {
+            background: linear-gradient(90deg, rgba(78, 204, 163, 0.1), transparent);
+            border-left: 4px solid var(--green);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .tip-box strong {
+            color: var(--green);
+        }
+
+        .warning-box {
+            background: linear-gradient(90deg, rgba(233, 69, 96, 0.1), transparent);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .warning-box strong {
+            color: var(--accent);
+        }
+
+        .synergy-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .synergy-card p {
+            margin-bottom: 0.5rem;
+        }
+
+        .notes-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .notes-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .notes-list li::before {
+            content: "▸";
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--accent-secondary);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Blood Mage (Undead)</h1>
+        </header>
+        <div class="build-overview">
+            <div class="stat-card">
+                <h3>Race</h3>
+                <div class="value">Undead</div>
+            </div>
+            <div class="stat-card">
+                <h3>Starting Class</h3>
+                <div class="value">Wizard</div>
+            </div>
+            <div class="stat-card">
+                <h3>Primary Attribute</h3>
+                <div class="value">Intelligence</div>
+            </div>
+        </div>
+        <section>
+            <h2>Why This Build Works</h2>
+            <div class="card">
+                <p>Fane&#x27;s Undead Blood Mage is the most explosive caster build in DOS2. The core engine
+is the same — Necro/Warfare spells dealing physical damage, scaled by Warfare, with
+Necro passive lifesteal — but Fane brings Time Warp, the best Source skill in the
+game, granting a full extra turn. Two consecutive turns of Grasp of the Starved and
+Necro nukes will delete entire encounters. Being Undead means healing spells DAMAGE
+you, so Blood Sucker and Restoration are replaced with poison self-healing and
+Geomancer utility. Use Fane&#x27;s Mask of the Shapeshifter to take Elf form for Flesh
+Sacrifice, creating blood surfaces for Elemental Affinity. Play Dead gives you a
+free emergency escape that pairs disgustingly well with Death Wish combos.</p><br>
+            </div>
+        </section>
+        <section>
+            <h2>Attributes</h2>
+            <div class="card">
+                <ul class="priority-list">
+                    <li>
+                        <span class="number">1</span>
+                        <div class="content">
+                            <span class="name">Intelligence</span>
+                            <span class="target">→ 40</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">2</span>
+                        <div class="content">
+                            <span class="name">Wits</span>
+                            <span class="target">→ Dump remaining</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">3</span>
+                        <div class="content">
+                            <span class="name">Memory</span>
+                            <span class="target">→ As needed</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">4</span>
+                        <div class="content">
+                            <span class="name">Constitution</span>
+                            <span class="target">→ As needed</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section>
+            <h2>Abilities (Priority Order)</h2>
+            <div class="card">
+                <ul class="priority-list">
+                    <li>
+                        <span class="number">1</span>
+                        <div class="content">
+                            <span class="name">Warfare</span>
+                            <span class="target">→ Max</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">2</span>
+                        <div class="content">
+                            <span class="name">Necromancer</span>
+                            <span class="target">→ Dump remaining</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">3</span>
+                        <div class="content">
+                            <span class="name">Scoundrel</span>
+                            <span class="target">→ 2</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">4</span>
+                        <div class="content">
+                            <span class="name">Geomancer</span>
+                            <span class="target">→ 2</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">5</span>
+                        <div class="content">
+                            <span class="name">Polymorph</span>
+                            <span class="target">→ 1</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">6</span>
+                        <div class="content">
+                            <span class="name">Aerotheurge</span>
+                            <span class="target">→ 2</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section>
+            <h2>Talents</h2>
+            <div class="card">
+                <div class="talent-grid">
+                    <div class="talent-item">
+                        <div class="talent-icon">🔮</div>
+                        <div>
+                            <div class="talent-name">Savage Sortilege</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🌊</div>
+                        <div>
+                            <div class="talent-name">Elemental Affinity</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">⚔️</div>
+                        <div>
+                            <div class="talent-name">Executioner</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">💥</div>
+                        <div>
+                            <div class="talent-name">Hothead</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🛡️</div>
+                        <div>
+                            <div class="talent-name">Living Armour</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">📈</div>
+                        <div>
+                            <div class="talent-name">Bigger and Better</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Skills</h2>
+            <div class="two-column">
+                <div class="card skills-section">
+                    <h4>Core Skills</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag core">Mosquito Swarm</span>
+                        <span class="skill-tag core">Infect</span>
+                        <span class="skill-tag core">Decaying Touch</span>
+                        <span class="skill-tag core">Bone Cage</span>
+                        <span class="skill-tag core">Living on the Edge</span>
+                        <span class="skill-tag core">Death Wish</span>
+                        <span class="skill-tag core">Grasp of the Starved</span>
+                        <span class="skill-tag core">Contamination</span>
+                    </div>
+                </div>
+                <div class="card skills-section">
+                    <h4>Optional / Situational</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag">Shackles of Pain</span>
+                        <span class="skill-tag">Blood Storm</span>
+                        <span class="skill-tag">Blood Rain</span>
+                        <span class="skill-tag">Totems of the Necromancer</span>
+                        <span class="skill-tag">Raise Bloated Corpse</span>
+                        <span class="skill-tag">Raise Bone Widow</span>
+                        <span class="skill-tag">Teleportation</span>
+                        <span class="skill-tag">Fortify</span>
+                        <span class="skill-tag">Poison Dart</span>
+                        <span class="skill-tag">Adrenaline</span>
+                        <span class="skill-tag">Flesh Sacrifice</span>
+                        <span class="skill-tag">Last Rites</span>
+                        <span class="skill-tag">Play Dead</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Playstyle</h2>
+            <div class="playstyle-box">
+                <div class="turn-example">
+                    <h4>Opener</h4>
+                    <p>Shapeshift into Elf (Mask of the Shapeshifter) before combat if possible →
+Flesh Sacrifice (creates blood surface + 1 AP + 10% damage) → stand in
+blood for Elemental Affinity → Mosquito Swarm (1 AP with EA) → Infect
+(1 AP with EA) → Decaying Touch on a priority target. Bone Cage for
+massive physical armour. You now have blood everywhere for Grasp next turn.</p>
+                </div>
+                <div class="turn-example">
+                    <h4>Time Warp Nuke</h4>
+                    <p>This is why you play Fane. Time Warp (Source skill, grants a full extra
+turn) → Grasp of the Starved (huge AoE physical damage across all blood
+surfaces) → Mosquito Swarm → Infect → END TURN → BONUS TURN → Grasp
+of the Starved AGAIN → Mosquito Swarm → Infect. Two full turns of Necro
+nukes with Savage Sortilege crits and Warfare scaling. Nothing survives
+this. Necro lifesteal heals you to full through both turns.</p>
+                </div>
+                <div class="turn-example">
+                    <h4>Death Combo</h4>
+                    <p>Living on the Edge (can&#x27;t die for 2 turns) → Death Wish (+damage based
+on missing HP) → let enemies hit you → Shackles of Pain on boss → tank
+damage that gets reflected. If things go wrong, Play Dead for free (Fane
+racial) — enemies stop targeting you, and you get back up next turn.
+Blood Storm as a source skill covers the entire field in blood + physical
+damage. Combine with Time Warp for an absurd burst sequence.</p>
+                </div>
+                <div class="turn-example">
+                    <h4>Poison Sustain</h4>
+                    <p>Since healing spells damage Fane, self-sustain comes from three sources:
+(1) Necro passive lifesteal — this is NOT a healing spell, it works
+normally on Undead. (2) Contamination turns blood/water surfaces into
+poison, which heals Undead when you stand in it or get hit by it.
+(3) Poison bottles/arrows from inventory — cheap, reliable healing between
+fights or in emergencies.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Equipment</h2>
+            <div class="card">
+                <div class="equipment-grid">
+                    <div class="equip-item">
+                        <div class="type">Weapon</div>
+                        <div class="name">Staff (any) or Wand + Shield</div>
+                        <div class="stats">+Intelligence, +Warfare, +Necromancer, +Crit Chance</div>
+                        <div class="notes">Staff for Warfare scaling on auto-attacks. Shield for survivability with Death Wish combo.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Armor</div>
+                        <div class="name">Intelligence Robes</div>
+                        <div class="stats">+Intelligence, +Necromancer, +Warfare, +Wits</div>
+                        <div class="notes">Warfare &gt; Necromancer for damage scaling. Necro mainly for lifesteal %.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Helmet</div>
+                        <div class="name">Fane&#x27;s Mask of the Shapeshifter / Intelligence Hat</div>
+                        <div class="stats">+Intelligence, +Wits, +Necromancer</div>
+                        <div class="notes">Keep the Shapeshifter mask in inventory for pre-combat Elf form. Wear an Int hat during fights.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Accessories</div>
+                        <div class="name">Rings/Amulet with +Necro or +Warfare</div>
+                        <div class="stats">+Intelligence, +Necromancer, +Warfare, +Crit Chance</div>
+                        <div class="notes">Amulet granting Necro skills is extremely valuable — stretches limited memory.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Boots</div>
+                        <div class="name">Intelligence Boots</div>
+                        <div class="stats">+Intelligence, +Movement Speed</div>
+                        <div class="notes">Positioning matters for Grasp of the Starved placement.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Party Synergy</h2>
+            <div class="synergy-card">
+                <p>Fane&#x27;s Blood Mage is the physical-damage caster for a physical party. All Necro
+spells deal physical damage, so he pairs perfectly with the Eternal Warrior, Ranger,
+and Assassin. Unlike the Elf Blood Mage, Fane cannot off-heal allies with Restoration
+(it would damage him), so another party member should cover healing. The tradeoff is
+worth it — Time Warp&#x27;s extra turn generates more damage than any other racial ability
+in the game. Contamination can also strip poison surfaces that might otherwise annoy
+your party, converting them into Fane&#x27;s personal healing pools. Blood surfaces from
+Flesh Sacrifice and Blood Rain benefit any Elf allies running Elemental Affinity builds.</p>
+            </div>
+        </section>
+        <section>
+            <h2>Tips</h2>
+            <div class="tip-box">
+                <strong>Tip:</strong> Warfare scales Necro spell damage, NOT Necromancer skill. Warfare is your #1 damage stat.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Necromancer skill increases lifesteal % and unlocks skills — 3-5 points is usually enough.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Grasp of the Starved deals damage PER blood surface tile — it can hit the same target multiple times.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Necro lifesteal is passive vitality recovery, NOT a healing spell — it works normally on Undead Fane.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Contamination turns blood and water into poison — poison surfaces and poison damage HEAL Fane.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Use Mask of the Shapeshifter → Elf form BEFORE combat starts for Flesh Sacrifice without wasting combat AP.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Time Warp + Grasp of the Starved twice in a row is the highest physical AoE burst in the game.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Play Dead costs 0 AP and makes enemies ignore you — use it to survive Living on the Edge expiring at low HP.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Living on the Edge + Death Wish is even safer on Fane because Play Dead is your backup if the timer runs out.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Carry poison bottles — they&#x27;re cheap and heal Fane for a decent amount with no AP cost outside combat.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Decaying Touch makes healing damage the target — use it on enemies before they heal.
+            </div>
+        </section>
+        <section>
+            <h2>Warnings</h2>
+            <div class="warning-box">
+                <strong>Warning:</strong> NEVER use Blood Sucker on Fane — it&#x27;s a healing spell and will DAMAGE him instead of healing.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> NEVER use Restoration on Fane — same problem. Poison is your healing, not traditional heal spells.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Healing from allies (Restoration, Rain + Healing Ritual) will hurt Fane — make sure your party knows this.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Necromancer skill has diminishing returns for damage — Warfare is always better point-for-point.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> This build relies on blood surfaces for Elemental Affinity and Grasp — clean battlefields reduce effectiveness.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Death Wish combo is risky — if Living on the Edge expires at 1 HP and Play Dead is on cooldown, you die.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Shackles of Pain only works while YOUR character has the debuff active — don&#x27;t waste it if enemies won&#x27;t hit you.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Shapeshifting into Elf form before combat requires some setup — initiate conversations with another character while Fane transforms.
+            </div>
+        </section>
+        <section>
+            <h2>Build Notes</h2>
+            <div class="card">
+                <ul class="notes-list">
+                    <li>Core identity: Undead physical-damage spellcaster with Time Warp for double-turn burst</li>
+                    <li>Fane trades Elf&#x27;s free Flesh Sacrifice for Time Warp — the best Source skill in the game</li>
+                    <li>Poison replaces traditional healing — Contamination, poison bottles, and Necro lifesteal sustain you</li>
+                    <li>Play Dead is a free safety net that makes Death Wish combos far less risky</li>
+                    <li>Warfare &gt; Necromancer for damage scaling — this is the most important thing to understand</li>
+                    <li>Necro lifesteal is passive and applies to ALL physical damage you deal, including auto-attacks</li>
+                </ul>
+            </div>
+        </section>
+        <footer>
+            <p>Blood Mage (Undead)</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Divinity: Original Sin 2</p>
+        </footer>
+    </div>
+</body>
+</html>

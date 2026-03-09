@@ -1,0 +1,139 @@
+name: "Eternal Warrior"
+character: ""
+race: "Elf"
+starting_class: "Fighter"
+primary_attr: "strength"
+
+description: |
+  The Eternal Warrior is a two-handed melee juggernaut that refuses to die. By stacking
+  Warfare for physical damage scaling and dipping into Necromancer for passive lifesteal,
+  every point of damage you deal heals you. Combine this with Living Armour to convert
+  that healing into magic armour, and you become nearly unkillable while cleaving through
+  entire encounters. Elf is ideal for Flesh Sacrifice (+10% damage, +1 AP, free blood
+  surface for Elemental Affinity Necro casts) but any race works.
+
+attributes:
+  strength:
+    target: 40
+    priority: 1
+  memory:
+    target: "as_needed"
+    priority: 2
+  wits:
+    target: "dump"
+    priority: 3
+  constitution:
+    target: "as_needed"
+    priority: 4
+
+abilities:
+  warfare:
+    target: "max"
+    priority: 1
+  necromancer:
+    target: 3
+    priority: 2
+  two_handed:
+    target: "dump"
+    priority: 3
+  polymorph:
+    target: 2
+    priority: 4
+  scoundrel:
+    target: 1
+    priority: 5
+
+talents:
+  - "Executioner"
+  - "Living Armour"
+  - "Hothead"
+  - "Opportunist"
+  - "The Pawn"
+  - "Bigger and Better"
+
+skills_core:
+  - "Battering Ram"
+  - "Battle Stomp"
+  - "Whirlwind"
+  - "Phoenix Dive"
+  - "Enrage"
+  - "Onslaught"
+  - "Challenge"
+  - "Bone Cage"
+
+skills_optional:
+  - "Overpower"
+  - "Thick of the Fight"
+  - "Blitz Attack"
+  - "Living on the Edge"
+  - "Death Wish"
+  - "Shackles of Pain"
+  - "Tentacle Lash"
+  - "Bull Horns"
+  - "Adrenaline"
+  - "Crippling Blow"
+
+playstyle:
+  - title: "Opening Turn"
+    description: |
+      Flesh Sacrifice (Elf) → Enrage → Phoenix Dive into clustered enemies →
+      Whirlwind for massive AoE crits. Necro lifesteal + Living Armour restores
+      both HP and magic armour from the damage dealt.
+  - title: "Sustain Turn"
+    description: |
+      Bone Cage (scales with nearby corpses for huge physical armour) →
+      Battering Ram or Battle Stomp to knock down key targets. Use Onslaught
+      on high-priority single targets.
+  - title: "Burst/Finisher"
+    description: |
+      Adrenaline → Onslaught or Whirlwind → Executioner triggers +2 AP on kill →
+      chain into another attack. Death Wish + Living on the Edge for desperate
+      last-stand damage when low HP.
+
+equipment:
+  - slot: "Weapon"
+    name: "Two-Handed Axe/Sword (highest damage)"
+    stats: "+Crit Chance, +Warfare, +Strength, +Two-Handed"
+    notes: "Axes have higher crit multiplier; swords have cleave. Both work."
+  - slot: "Armor"
+    name: "Strength-based Heavy Armour"
+    stats: "+Strength, +Warfare, +Constitution, +Necromancer"
+    notes: "Prioritize physical armour; magic armour comes from Living Armour."
+  - slot: "Helmet"
+    name: "Heavy Helm"
+    stats: "+Strength, +Warfare, +Wits"
+    notes: "Wits bonus helps maintain Hothead crit chance."
+  - slot: "Accessories"
+    name: "Belt of Strength / Ring of Warfare"
+    stats: "+Strength, +Warfare, +Crit Chance"
+    notes: "Look for +Necromancer on accessories as a bonus."
+  - slot: "Boots"
+    name: "Heavy Boots with movement"
+    stats: "+Strength, +Movement Speed"
+    notes: "Movement speed reduces AP cost of positioning."
+
+party_synergy: |
+  Pairs exceptionally with a dedicated magic damage dealer (Pyro/Geo or Aero/Hydro)
+  since this build handles all physical damage needs. A support with Fortify and
+  Armour of Frost helps in the first 1-2 turns before the Eternal Warrior's self-healing
+  ramps up. Also combos well with a Summoner who can Supercharge or Power Infuse
+  the warrior for even more devastating AoE turns.
+
+tips:
+  - "Necromancer lifesteal heals based on damage dealt to Vitality, not armour. Strip armour first for maximum sustain."
+  - "Bone Cage is absurdly strong — each nearby corpse gives ~50% of your level in physical armour."
+  - "Enrage removes your ability to cast spells for 1 turn, so buff up BEFORE using it."
+  - "Living Armour converts 35% of all healing into magic armour — this includes Necro lifesteal."
+  - "Two-Handed weapon ability increases crit damage, making Enrage turns even more devastating."
+  - "At level 16+ with high Warfare and Strength, Whirlwind can one-shot entire groups."
+
+warnings:
+  - "Vulnerable to CC before you get Living Armour + high magic armour regen. Prioritize magic armour gear early."
+  - "Enrage prevents spell casting — don't Enrage before you've used Bone Cage, Death Wish, etc."
+  - "This build is AP-hungry. Don't overextend positioning; let enemies come to you when possible."
+  - "Necromancer 3 is the sweet spot for lifesteal — going higher has diminishing returns vs more Warfare."
+
+notes:
+  - "Core identity: unkillable melee AoE damage dealer with built-in sustain"
+  - "Warfare scales ALL physical damage, not just weapon skills — this includes Necro spells"
+  - "Elf racial is BiS for this build due to Flesh Sacrifice synergy"

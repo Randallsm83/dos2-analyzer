@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Death Knight (Necro/Pyro) Build | Divinity: Original Sin 2</title>
+    <style>
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --accent: #e94560;
+            --accent-secondary: #533483;
+            --text-primary: #eaeaea;
+            --text-secondary: #a0a0a0;
+            --gold: #f4c430;
+            --green: #4ecca3;
+            --blue: #00d9ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .build-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+        }
+
+        .stat-card h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--accent-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2::before {
+            content: "◆";
+            color: var(--gold);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .priority-list {
+            list-style: none;
+        }
+
+        .priority-list li {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border-left: 3px solid var(--green);
+        }
+
+        .priority-list .number {
+            background: var(--accent);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .priority-list .content {
+            flex: 1;
+        }
+
+        .priority-list .name {
+            font-weight: bold;
+            color: var(--blue);
+        }
+
+        .priority-list .target {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .priority-list .desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .talent-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .talent-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .talent-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .talent-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-secondary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .talent-name {
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .talent-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .skills-section h4 {
+            color: var(--blue);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skills-section h4:first-child {
+            margin-top: 0;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--accent-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+        }
+
+        .skill-tag.core {
+            background: var(--accent);
+            font-weight: bold;
+        }
+
+        .playstyle-box {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--accent-secondary) 100%);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .turn-example {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .turn-example h4 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .equip-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .equip-item .type {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .equip-item .name {
+            color: var(--gold);
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .equip-item .stats {
+            color: var(--green);
+            font-size: 0.9rem;
+        }
+
+        .equip-item .notes {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .tip-box {
+            background: linear-gradient(90deg, rgba(78, 204, 163, 0.1), transparent);
+            border-left: 4px solid var(--green);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .tip-box strong {
+            color: var(--green);
+        }
+
+        .warning-box {
+            background: linear-gradient(90deg, rgba(233, 69, 96, 0.1), transparent);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .warning-box strong {
+            color: var(--accent);
+        }
+
+        .synergy-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .synergy-card p {
+            margin-bottom: 0.5rem;
+        }
+
+        .notes-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .notes-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .notes-list li::before {
+            content: "▸";
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--accent-secondary);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Death Knight (Necro/Pyro)</h1>
+        </header>
+        <div class="build-overview">
+            <div class="stat-card">
+                <h3>Race</h3>
+                <div class="value">Elf</div>
+            </div>
+            <div class="stat-card">
+                <h3>Starting Class</h3>
+                <div class="value">Wizard</div>
+            </div>
+            <div class="stat-card">
+                <h3>Primary Attribute</h3>
+                <div class="value">Intelligence</div>
+            </div>
+        </div>
+        <section>
+            <h2>Why This Build Works</h2>
+            <div class="card">
+                <p>The Death Knight is a devastating hybrid that combines Necromancer&#x27;s physical damage
+spells and lifesteal with Pyrokinetic&#x27;s explosive fire damage and powerful buffs.
+The key insight is Corpse Explosion — a Pyro spell that deals PHYSICAL damage scaling
+with the corpse&#x27;s max HP, not your stats. Combined with Necro&#x27;s passive lifesteal,
+Mass Corpse Explosion can heal you to full while nuking entire encounters. You also
+get access to both Pyro buffs (Haste, Peace of Mind) and Necro&#x27;s survival kit (Living
+on the Edge, Death Wish, Bone Cage). Elf is ideal — Flesh Sacrifice creates blood
+for Elemental Affinity Necro casts, and the +10% damage amplifies everything.</p><br>
+            </div>
+        </section>
+        <section>
+            <h2>Attributes</h2>
+            <div class="card">
+                <ul class="priority-list">
+                    <li>
+                        <span class="number">1</span>
+                        <div class="content">
+                            <span class="name">Intelligence</span>
+                            <span class="target">→ 40</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">2</span>
+                        <div class="content">
+                            <span class="name">Wits</span>
+                            <span class="target">→ Dump remaining</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">3</span>
+                        <div class="content">
+                            <span class="name">Memory</span>
+                            <span class="target">→ As needed</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">4</span>
+                        <div class="content">
+                            <span class="name">Constitution</span>
+                            <span class="target">→ As needed</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section>
+            <h2>Abilities (Priority Order)</h2>
+            <div class="card">
+                <ul class="priority-list">
+                    <li>
+                        <span class="number">1</span>
+                        <div class="content">
+                            <span class="name">Warfare</span>
+                            <span class="target">→ Max</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">2</span>
+                        <div class="content">
+                            <span class="name">Pyrokinetic</span>
+                            <span class="target">→ Dump remaining</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">3</span>
+                        <div class="content">
+                            <span class="name">Necromancer</span>
+                            <span class="target">→ 5</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">4</span>
+                        <div class="content">
+                            <span class="name">Scoundrel</span>
+                            <span class="target">→ 2</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">5</span>
+                        <div class="content">
+                            <span class="name">Polymorph</span>
+                            <span class="target">→ 1</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">6</span>
+                        <div class="content">
+                            <span class="name">Aerotheurge</span>
+                            <span class="target">→ 2</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section>
+            <h2>Talents</h2>
+            <div class="card">
+                <div class="talent-grid">
+                    <div class="talent-item">
+                        <div class="talent-icon">🔮</div>
+                        <div>
+                            <div class="talent-name">Savage Sortilege</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🌊</div>
+                        <div>
+                            <div class="talent-name">Elemental Affinity</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">⚔️</div>
+                        <div>
+                            <div class="talent-name">Executioner</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">💥</div>
+                        <div>
+                            <div class="talent-name">Hothead</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🛡️</div>
+                        <div>
+                            <div class="talent-name">Living Armour</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">📈</div>
+                        <div>
+                            <div class="talent-name">Bigger and Better</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Skills</h2>
+            <div class="two-column">
+                <div class="card skills-section">
+                    <h4>Core Skills</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag core">Corpse Explosion</span>
+                        <span class="skill-tag core">Mass Corpse Explosion</span>
+                        <span class="skill-tag core">Mosquito Swarm</span>
+                        <span class="skill-tag core">Infect</span>
+                        <span class="skill-tag core">Fireball</span>
+                        <span class="skill-tag core">Laser Ray</span>
+                        <span class="skill-tag core">Peace of Mind</span>
+                        <span class="skill-tag core">Bone Cage</span>
+                    </div>
+                </div>
+                <div class="card skills-section">
+                    <h4>Optional / Situational</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag">Haste</span>
+                        <span class="skill-tag">Searing Daggers</span>
+                        <span class="skill-tag">Spontaneous Combustion</span>
+                        <span class="skill-tag">Supernova</span>
+                        <span class="skill-tag">Decaying Touch</span>
+                        <span class="skill-tag">Living on the Edge</span>
+                        <span class="skill-tag">Death Wish</span>
+                        <span class="skill-tag">Shackles of Pain</span>
+                        <span class="skill-tag">Blood Sucker</span>
+                        <span class="skill-tag">Grasp of the Starved</span>
+                        <span class="skill-tag">Teleportation</span>
+                        <span class="skill-tag">Adrenaline</span>
+                        <span class="skill-tag">Flesh Sacrifice</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Playstyle</h2>
+            <div class="playstyle-box">
+                <div class="turn-example">
+                    <h4>Setup Turn</h4>
+                    <p>Flesh Sacrifice (Elf) → Peace of Mind → Haste on self or key ally.
+Position near blood surface (from Flesh Sacrifice) for Elemental Affinity
+on Necro spells. Open with Mosquito Swarm + Infect to start dealing
+physical damage and healing via Necro lifesteal.</p>
+                </div>
+                <div class="turn-example">
+                    <h4>Explosion Turn</h4>
+                    <p>After allies or AoE have created corpses — Teleport corpses into enemy
+clusters → Corpse Explosion or Mass Corpse Explosion for massive physical
+AoE damage. This scales with corpse HP, not your stats, so beefy enemy
+corpses deal insane damage. Necro lifesteal heals you from all of it.</p>
+                </div>
+                <div class="turn-example">
+                    <h4>Dual Damage Turn</h4>
+                    <p>Fireball + Laser Ray for fire damage (strips magic armour) → Mosquito
+Swarm + Infect for physical damage (strips physical armour). This build
+uniquely threatens BOTH armour types, making it effective against any
+enemy composition. Death Wish + Living on the Edge for emergency burst.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Equipment</h2>
+            <div class="card">
+                <div class="equipment-grid">
+                    <div class="equip-item">
+                        <div class="type">Weapon</div>
+                        <div class="name">Staff (Fire)</div>
+                        <div class="stats">+Intelligence, +Pyrokinetic, +Warfare, +Crit Chance</div>
+                        <div class="notes">Fire staff for Pyro consistency. Staff auto-attacks scale with Int and deal fire damage.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Armor</div>
+                        <div class="name">Intelligence Robes</div>
+                        <div class="stats">+Intelligence, +Pyrokinetic, +Necromancer, +Wits</div>
+                        <div class="notes">Balance Pyro and Necro bonuses. Warfare on gear is also excellent.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Helmet</div>
+                        <div class="name">Intelligence Hat</div>
+                        <div class="stats">+Intelligence, +Wits, +Pyrokinetic</div>
+                        <div class="notes">Wits for Savage Sortilege crits on both fire and necro spells.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Accessories</div>
+                        <div class="name">Rings/Amulet with +Pyro or +Necro</div>
+                        <div class="stats">+Intelligence, +Pyrokinetic, +Necromancer, +Crit Chance</div>
+                        <div class="notes">Amulet granting Necro or Pyro skills stretches your memory.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Boots</div>
+                        <div class="name">Intelligence Boots</div>
+                        <div class="stats">+Intelligence, +Movement Speed</div>
+                        <div class="notes">Positioning for Corpse Explosion and Supernova placement.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Party Synergy</h2>
+            <div class="synergy-card">
+                <p>The Death Knight is the most versatile caster in the game because it deals BOTH
+physical and magic damage. It fits in any party composition — physical parties
+benefit from the Necro spells and Corpse Explosions, while magic parties benefit
+from the Pyro damage. Pairs especially well with the Eternal Warrior (who creates
+corpses for Corpse Explosion) and the Stormchaser (who handles CC while you nuke).
+The Summoner&#x27;s Incarnate dying also creates a corpse you can explode. Teleportation
+lets you move corpses into optimal positions before detonating them.</p>
+            </div>
+        </section>
+        <section>
+            <h2>Tips</h2>
+            <div class="tip-box">
+                <strong>Tip:</strong> Corpse Explosion deals physical damage scaled to the CORPSE&#x27;s max HP — exploding a boss corpse is devastating.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Mass Corpse Explosion is one of the strongest source skills — it detonates EVERY corpse on the field.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Teleport corpses into enemy clusters before detonating them. This is a core tactic.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Warfare scales ALL your damage — physical (Necro) and elemental (Pyro with staff). It&#x27;s your #1 stat.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Necro lifesteal applies to Corpse Explosion damage. Blowing up 5 corpses can heal you to full.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Living Armour converts Necro lifesteal to magic armour — you self-sustain on both armour types.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> This build has more skills than memory slots. Prioritize based on the encounter and respec as needed.
+            </div>
+        </section>
+        <section>
+            <h2>Warnings</h2>
+            <div class="warning-box">
+                <strong>Warning:</strong> Corpse Explosion damages allies in the AoE — position carefully or Teleport corpses away from friendlies.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Fire and Necro compete for AP. Plan your turns — don&#x27;t try to cast everything every round.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Early game is awkward because you split between two damage types. Focus Necro first, add Pyro mid-game.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Mass Corpse Explosion costs Source Points — save them for fights with lots of corpses for maximum value.
+            </div>
+        </section>
+        <section>
+            <h2>Build Notes</h2>
+            <div class="card">
+                <ul class="notes-list">
+                    <li>Core identity: hybrid damage dealer that threatens both armour types and self-sustains</li>
+                    <li>Corpse Explosion is the signature move — physical AoE that scales with corpse HP, not your stats</li>
+                    <li>Warfare scales EVERYTHING when using a staff — physical Necro spells AND elemental Pyro spells</li>
+                    <li>One of the few builds that&#x27;s effective against any enemy regardless of their armour distribution</li>
+                </ul>
+            </div>
+        </section>
+        <footer>
+            <p>Death Knight (Necro/Pyro)</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Divinity: Original Sin 2</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,152 @@
+name: "Blood Mage"
+character: ""
+race: "Elf"
+starting_class: "Wizard"
+primary_attr: "intelligence"
+
+description: |
+  The Blood Mage is the dark horse of DOS2 — a Necromancer/Warfare caster that deals
+  PHYSICAL damage with spells, bypassing magic armour entirely. This is incredibly
+  powerful because most enemies have lower physical armour than magic armour. Warfare
+  scales all physical damage (including Necro spells), and Necromancer provides passive
+  lifesteal on all damage dealt. Pair with Savage Sortilege for crit spells and you
+  have a self-healing, physical-damage caster that synergizes with physical party
+  compositions. Elf is best-in-slot — Flesh Sacrifice creates blood surfaces for
+  Elemental Affinity and Blood Storm loves blood.
+
+attributes:
+  intelligence:
+    target: 40
+    priority: 1
+  wits:
+    target: "dump"
+    priority: 2
+  memory:
+    target: "as_needed"
+    priority: 3
+  constitution:
+    target: "as_needed"
+    priority: 4
+
+abilities:
+  warfare:
+    target: "max"
+    priority: 1
+  necromancer:
+    target: "dump"
+    priority: 2
+  scoundrel:
+    target: 2
+    priority: 3
+  hydrosophist:
+    target: 2
+    priority: 4
+  polymorph:
+    target: 1
+    priority: 5
+  aerotheurge:
+    target: 2
+    priority: 6
+
+talents:
+  - "Savage Sortilege"
+  - "Elemental Affinity"
+  - "Executioner"
+  - "Hothead"
+  - "Living Armour"
+  - "Bigger and Better"
+
+skills_core:
+  - "Mosquito Swarm"
+  - "Infect"
+  - "Decaying Touch"
+  - "Blood Sucker"
+  - "Bone Cage"
+  - "Living on the Edge"
+  - "Death Wish"
+  - "Grasp of the Starved"
+
+skills_optional:
+  - "Shackles of Pain"
+  - "Blood Storm"
+  - "Blood Rain"
+  - "Last Rites"
+  - "Totems of the Necromancer"
+  - "Raise Bloated Corpse"
+  - "Raise Bone Widow"
+  - "Teleportation"
+  - "Armour of Frost"
+  - "Restoration"
+  - "Adrenaline"
+  - "Flesh Sacrifice"
+
+playstyle:
+  - title: "Opener"
+    description: |
+      Flesh Sacrifice (creates blood surface) → stand in blood for Elemental
+      Affinity → Mosquito Swarm (1 AP with EA, deals physical damage + heals) →
+      Infect (1 AP with EA) → Decaying Touch on a target you want to prevent
+      from healing. Bone Cage for massive armour.
+  - title: "Nuke Turn"
+    description: |
+      Grasp of the Starved (huge AoE physical damage in blood surfaces — BLOOD
+      IS EVERYWHERE in fights) → Mosquito Swarm → Infect. With high Warfare
+      and Savage Sortilege crits, these deal devastating physical damage. Necro
+      lifesteal keeps you at full HP.
+  - title: "Death Combo"
+    description: |
+      Living on the Edge (can't die for 2 turns) → Death Wish (+damage based
+      on missing HP) → let yourself get hit → Shackles of Pain on boss →
+      tank damage that gets reflected. Or just nuke with boosted spell damage.
+      Blood Storm as a source skill covers the entire field in blood + physical damage.
+
+equipment:
+  - slot: "Weapon"
+    name: "Staff (any) or Wand + Shield"
+    stats: "+Intelligence, +Warfare, +Necromancer, +Crit Chance"
+    notes: "Staff for Warfare scaling on auto-attacks. Shield for survivability with Death Wish combo."
+  - slot: "Armor"
+    name: "Intelligence Robes"
+    stats: "+Intelligence, +Necromancer, +Warfare, +Wits"
+    notes: "Warfare > Necromancer for damage scaling. Necro mainly for lifesteal %."
+  - slot: "Helmet"
+    name: "Intelligence Hat"
+    stats: "+Intelligence, +Wits, +Necromancer"
+    notes: "Wits is critical — Savage Sortilege crits scale with Wits."
+  - slot: "Accessories"
+    name: "Rings/Amulet with +Necro or +Warfare"
+    stats: "+Intelligence, +Necromancer, +Warfare, +Crit Chance"
+    notes: "Amulet granting Necro skills is extremely valuable."
+  - slot: "Boots"
+    name: "Intelligence Boots"
+    stats: "+Intelligence, +Movement Speed"
+    notes: "Positioning matters for Grasp of the Starved placement."
+
+party_synergy: |
+  The Blood Mage is the magic caster that fits in a PHYSICAL party. Unlike Pyro/Geo
+  or Aero/Hydro mages, all Necro spells deal physical damage. This means the Blood
+  Mage pairs perfectly with the Eternal Warrior, Ranger, and Assassin for a full
+  physical damage composition. The Blood Mage also provides off-healing through
+  Necro lifesteal and can emergency-heal with Restoration/Armour of Frost. Blood
+  surfaces created by this build benefit the Eternal Warrior's Elf Flesh Sacrifice.
+
+tips:
+  - "Warfare scales Necro spell damage, NOT Necromancer skill. Warfare is your #1 damage stat."
+  - "Necromancer skill increases lifesteal % and unlocks skills — 3-5 points is usually enough."
+  - "Grasp of the Starved deals damage PER blood surface tile — it can hit the same target multiple times."
+  - "Blood Sucker heals on blood surfaces and damages undead standing in blood. Great utility."
+  - "Decaying Touch makes healing damage the target — use it on enemies before they heal."
+  - "Living on the Edge + Death Wish is one of the most powerful combos in the game at low HP."
+  - "Blood Rain (source skill) creates blood everywhere — then Grasp of the Starved hits the whole field."
+
+warnings:
+  - "Necromancer skill has diminishing returns for damage — Warfare is always better point-for-point."
+  - "This build relies on blood surfaces for Elemental Affinity and Grasp of the Starved — clean battlefields reduce effectiveness."
+  - "Death Wish combo is risky — if Living on the Edge expires while you're at 1 HP, you die instantly."
+  - "Shackles of Pain only works while YOUR character has the debuff active — don't waste it if enemies won't hit you."
+
+notes:
+  - "Core identity: physical-damage spellcaster with massive self-sustain"
+  - "The only caster that deals physical damage — fits into physical party compositions"
+  - "Warfare > Necromancer for damage scaling — this is the most important thing to understand"
+  - "Necro lifesteal is passive and applies to ALL physical damage you deal, including auto-attacks"

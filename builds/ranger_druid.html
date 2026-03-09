@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranger-Druid Build | Divinity: Original Sin 2</title>
+    <style>
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --accent: #e94560;
+            --accent-secondary: #533483;
+            --text-primary: #eaeaea;
+            --text-secondary: #a0a0a0;
+            --gold: #f4c430;
+            --green: #4ecca3;
+            --blue: #00d9ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .build-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+        }
+
+        .stat-card h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--accent-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2::before {
+            content: "◆";
+            color: var(--gold);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .priority-list {
+            list-style: none;
+        }
+
+        .priority-list li {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border-left: 3px solid var(--green);
+        }
+
+        .priority-list .number {
+            background: var(--accent);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .priority-list .content {
+            flex: 1;
+        }
+
+        .priority-list .name {
+            font-weight: bold;
+            color: var(--blue);
+        }
+
+        .priority-list .target {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .priority-list .desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .talent-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .talent-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .talent-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .talent-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-secondary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .talent-name {
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .talent-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .skills-section h4 {
+            color: var(--blue);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skills-section h4:first-child {
+            margin-top: 0;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--accent-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+        }
+
+        .skill-tag.core {
+            background: var(--accent);
+            font-weight: bold;
+        }
+
+        .playstyle-box {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--accent-secondary) 100%);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .turn-example {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .turn-example h4 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .equip-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .equip-item .type {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .equip-item .name {
+            color: var(--gold);
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .equip-item .stats {
+            color: var(--green);
+            font-size: 0.9rem;
+        }
+
+        .equip-item .notes {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .tip-box {
+            background: linear-gradient(90deg, rgba(78, 204, 163, 0.1), transparent);
+            border-left: 4px solid var(--green);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .tip-box strong {
+            color: var(--green);
+        }
+
+        .warning-box {
+            background: linear-gradient(90deg, rgba(233, 69, 96, 0.1), transparent);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .warning-box strong {
+            color: var(--accent);
+        }
+
+        .synergy-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .synergy-card p {
+            margin-bottom: 0.5rem;
+        }
+
+        .notes-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .notes-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .notes-list li::before {
+            content: "▸";
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--accent-secondary);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ranger-Druid</h1>
+            <p class="subtitle">Hybrid Summoner/Archer Build for Full Party Play</p>
+        </header>
+        <div class="build-overview">
+            <div class="stat-card">
+                <h3>Race</h3>
+                <div class="value">Custom Elf</div>
+            </div>
+            <div class="stat-card">
+                <h3>Starting Class</h3>
+                <div class="value">Wayfarer</div>
+            </div>
+            <div class="stat-card">
+                <h3>Primary Attribute</h3>
+                <div class="value">Finesse</div>
+            </div>
+        </div>
+        <section>
+            <h2>Why This Build Works</h2>
+            <div class="card">
+                <p>The Ranger-Druid is the Swiss army knife of DOS2. By combining Summoning (for the
+Champion Incarnate) with a Finesse-based bow, you get a build that deals strong
+physical damage at range while fielding a powerful summon AND providing the full
+druid utility toolkit — Fortify, Armour of Frost, Haste, Teleportation, Restoration.
+The key insight: summons scale from Summoning ability level, not Intelligence, so
+you invest purely in Finesse for bow damage while your Incarnate scales independently.
+Buff/support spells also scale from ability level, not attributes — so you get the
+entire druid toolkit essentially for free. Elf is ideal for Flesh Sacrifice creating
+a blood surface to summon a physical-damage Blood Incarnate.</p><br>
+            </div>
+        </section>
+        <section>
+            <h2>Attributes</h2>
+            <div class="card">
+                <ul class="priority-list">
+                    <li>
+                        <span class="number">1</span>
+                        <div class="content">
+                            <span class="name">Finesse</span>
+                            <span class="target">→ 40</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">2</span>
+                        <div class="content">
+                            <span class="name">Memory</span>
+                            <span class="target">→ As needed</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">3</span>
+                        <div class="content">
+                            <span class="name">Wits</span>
+                            <span class="target">→ Dump remaining</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section>
+            <h2>Abilities (Priority Order)</h2>
+            <div class="card">
+                <ul class="priority-list">
+                    <li>
+                        <span class="number">1</span>
+                        <div class="content">
+                            <span class="name">Summoning</span>
+                            <span class="target">→ 10</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">2</span>
+                        <div class="content">
+                            <span class="name">Warfare</span>
+                            <span class="target">→ 10</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">3</span>
+                        <div class="content">
+                            <span class="name">Huntsman</span>
+                            <span class="target">→ 3</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">4</span>
+                        <div class="content">
+                            <span class="name">Geomancer</span>
+                            <span class="target">→ 2</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">5</span>
+                        <div class="content">
+                            <span class="name">Hydrosophist</span>
+                            <span class="target">→ 2</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">6</span>
+                        <div class="content">
+                            <span class="name">Aerotheurge</span>
+                            <span class="target">→ 2</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">7</span>
+                        <div class="content">
+                            <span class="name">Pyrokinetic</span>
+                            <span class="target">→ 1</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">8</span>
+                        <div class="content">
+                            <span class="name">Scoundrel</span>
+                            <span class="target">→ 1</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">9</span>
+                        <div class="content">
+                            <span class="name">Ranged</span>
+                            <span class="target">→ Dump remaining</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section>
+            <h2>Talents</h2>
+            <div class="card">
+                <div class="talent-grid">
+                    <div class="talent-item">
+                        <div class="talent-icon">🎯</div>
+                        <div>
+                            <div class="talent-name">Far Out Man</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🔥</div>
+                        <div>
+                            <div class="talent-name">Elemental Ranger</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">⚔️</div>
+                        <div>
+                            <div class="talent-name">Executioner</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">📚</div>
+                        <div>
+                            <div class="talent-name">All Skilled Up</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🐾</div>
+                        <div>
+                            <div class="talent-name">Pet Pal</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">💥</div>
+                        <div>
+                            <div class="talent-name">Hothead</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Skills</h2>
+            <div class="two-column">
+                <div class="card skills-section">
+                    <h4>Core Skills</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag core">Conjure Incarnate</span>
+                        <span class="skill-tag core">Power Infusion</span>
+                        <span class="skill-tag core">Farsight Infusion</span>
+                        <span class="skill-tag core">Tactical Retreat</span>
+                        <span class="skill-tag core">First Aid</span>
+                        <span class="skill-tag core">Teleportation</span>
+                        <span class="skill-tag core">Fortify</span>
+                        <span class="skill-tag core">Armour of Frost</span>
+                        <span class="skill-tag core">Haste</span>
+                        <span class="skill-tag core">Flesh Sacrifice</span>
+                    </div>
+                </div>
+                <div class="card skills-section">
+                    <h4>Optional / Situational</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag">Shadow Infusion</span>
+                        <span class="skill-tag">Warp Infusion</span>
+                        <span class="skill-tag">Elemental Totem</span>
+                        <span class="skill-tag">Rallying Cry</span>
+                        <span class="skill-tag">Dominate Mind</span>
+                        <span class="skill-tag">Supercharger</span>
+                        <span class="skill-tag">Ballistic Shot</span>
+                        <span class="skill-tag">Sky Shot</span>
+                        <span class="skill-tag">Arrow Storm</span>
+                        <span class="skill-tag">Peace of Mind</span>
+                        <span class="skill-tag">Uncanny Evasion</span>
+                        <span class="skill-tag">Restoration</span>
+                        <span class="skill-tag">Adrenaline</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Playstyle</h2>
+            <div class="playstyle-box">
+                <div class="turn-example">
+                    <h4>Turn 1 — Summon &amp; Shoot</h4>
+                    <p>Flesh Sacrifice (creates blood surface) → Conjure Incarnate on blood
+(physical-damage Blood Incarnate) → Power Infusion → Farsight Infusion →
+shoot with remaining AP. The Incarnate Champion at Summoning 10 is
+essentially a 5th party member that acts on your turn.</p>
+                </div>
+                <div class="turn-example">
+                    <h4>Turn 2+ — Sustained Damage &amp; Utility</h4>
+                    <p>Maintain Incarnate if it dies. Drop Elemental Totems on surfaces for free
+damage. Fire arrows at priority targets. Weave in utility as the party
+needs it — Fortify the tank, Teleport enemies into clusters, Haste your
+rogue, Armour of Frost on the CC&#x27;d mage.</p>
+                </div>
+                <div class="turn-example">
+                    <h4>Burst Turn</h4>
+                    <p>Adrenaline → Ballistic Shot (bonus damage at range) → Sky Shot →
+auto-attack. With Executioner, a kill grants +2 AP for another shot.
+Supercharger on the Incarnate or Eternal Warrior for a devastating
+follow-up on their turn.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Equipment</h2>
+            <div class="card">
+                <div class="equipment-grid">
+                    <div class="equip-item">
+                        <div class="type">Weapon</div>
+                        <div class="name">Bow / Crossbow</div>
+                        <div class="stats">Highest damage available, +Finesse, +Warfare, +Crit Chance</div>
+                        <div class="notes">Crossbow for higher base damage, bow for speed. Both work.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Armor</div>
+                        <div class="name">Finesse-based Medium Armour</div>
+                        <div class="stats">+Summoning, +Warfare, +Finesse, +Wits</div>
+                        <div class="notes">Summoning bonuses on gear push past 10 for even stronger summons.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Accessories</div>
+                        <div class="name">+Summoning gear (Rings/Amulet)</div>
+                        <div class="stats">+Summoning, +Finesse, +Warfare, +Memory</div>
+                        <div class="notes">Memory helps — this build memorizes skills from 6+ schools.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Runes</div>
+                        <div class="name">Thunder / Masterwork Runes</div>
+                        <div class="stats">+Wits, +Crit Chance, or raw damage</div>
+                        <div class="notes">Thunder runes for crit chance, Masterwork for raw physical damage.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Party Synergy</h2>
+            <div class="synergy-card">
+                <p>As the Ranger-Druid, you&#x27;re the ultimate flex pick — physical damage via bow,
+flexible elemental damage via Incarnate, and a full support toolkit. Your other
+3 party members should cover: a Tank (Eternal Warrior) to absorb aggro while you
+and your Incarnate deal damage, a Dedicated Mage (Stormchaser/Tidalist) for magic
+damage to strip magic armour, and a Rogue or second damage dealer (Assassin) who
+benefits from your Haste, Fortify, and Supercharger buffs.</p>
+            </div>
+        </section>
+        <section>
+            <h2>Tips</h2>
+            <div class="tip-box">
+                <strong>Tip:</strong> Skip Intelligence entirely — summons don&#x27;t scale with Int, and utility spells scale with ability level, not attributes.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Flesh Sacrifice creates a blood surface — always summon Incarnate on it for a physical-damage Blood Incarnate.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Summon on surfaces for different Incarnates: Fire = Fire, Poison = Poison, Water = Water, Blood = Physical.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Summoning is always the ranged build because summons eat your AP — you can&#x27;t afford to also reposition in melee.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> All Skilled Up gets you to Summoning 10 one level earlier — huge value for this build.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Far Out Man adds +2m to ALL attacks including bow shots — lets you stay safer than any other ranger.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Supercharger works on any ally, not just summons — buff your Eternal Warrior before their Enrage/Whirlwind turn.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Elemental Totem on a fire surface shoots fireballs. On water it shoots ice. Free extra damage every turn.
+            </div>
+        </section>
+        <section>
+            <h2>Warnings</h2>
+            <div class="warning-box">
+                <strong>Warning:</strong> Before Summoning 10, the Incarnate is weak. Your bow carries the early game — lean on it.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Memory management is brutal. You want skills from 6+ schools. Plan carefully and consider All Skilled Up + Mnemonic.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> If the Incarnate dies mid-fight, re-summoning costs your entire turn. Protect it with Fortify/Armour of Frost.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> This build does less personal damage than a pure Ranger. Your power is versatility, not raw numbers.
+            </div>
+        </section>
+        <section>
+            <h2>Build Notes</h2>
+            <div class="card">
+                <ul class="notes-list">
+                    <li>Core identity: ranged physical damage + Champion Incarnate + full druid support toolkit</li>
+                    <li>Intelligence is a trap — summons scale from Summoning level, not Int</li>
+                    <li>Warfare scales bow damage multiplicatively — it&#x27;s better than Huntsman point-for-point on flat ground</li>
+                    <li>The original build guide HTML is at builds/ranger_druid.html for reference</li>
+                </ul>
+            </div>
+        </section>
+        <footer>
+            <p>Ranger-Druid — Hybrid Summoner/Archer Build for Full Party Play</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Divinity: Original Sin 2</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,143 @@
+name: "Assassin"
+character: ""
+race: "Elf"
+starting_class: "Rogue"
+primary_attr: "finesse"
+
+description: |
+  The Assassin is the single-target burst king of DOS2. Built around backstab crits
+  with dual daggers, this build leverages Scoundrel for crit multiplier and mobility,
+  Warfare for raw physical damage scaling, and Polymorph for utility. Elves are the
+  best race thanks to Flesh Sacrifice granting +1 AP and +10% damage — the perfect
+  opener before teleporting behind a target and unloading. In Tactician, a well-built
+  Assassin can delete priority targets (mages, healers, archers) in a single turn.
+
+attributes:
+  finesse:
+    target: 40
+    priority: 1
+  wits:
+    target: "dump"
+    priority: 2
+  memory:
+    target: "as_needed"
+    priority: 3
+  constitution:
+    target: "as_needed"
+    priority: 4
+
+abilities:
+  warfare:
+    target: "max"
+    priority: 1
+  scoundrel:
+    target: "dump"
+    priority: 2
+  dual_wielding:
+    target: 5
+    priority: 3
+  polymorph:
+    target: 2
+    priority: 4
+  necromancer:
+    target: 1
+    priority: 5
+  aerotheurge:
+    target: 2
+    priority: 6
+
+talents:
+  - "The Pawn"
+  - "Executioner"
+  - "Guerrilla"
+  - "Hothead"
+  - "Bigger and Better"
+  - "Opportunist"
+
+skills_core:
+  - "Backlash"
+  - "Cloak and Dagger"
+  - "Adrenaline"
+  - "Sawtooth Knife"
+  - "Sleeping Arms"
+  - "Chloroform"
+  - "Fan of Knives"
+  - "Mortal Blow"
+
+skills_optional:
+  - "Throwing Knife"
+  - "Rupture Tendons"
+  - "Gag Order"
+  - "Terrifying Cruelty"
+  - "Chicken Claw"
+  - "Bull Horns"
+  - "Chameleon Cloak"
+  - "Teleportation"
+  - "Nether Swap"
+  - "Flesh Sacrifice"
+
+playstyle:
+  - title: "Assassination Turn"
+    description: |
+      Flesh Sacrifice (Elf) → Adrenaline → Cloak and Dagger behind target →
+      Backstab with auto-attacks and Sawtooth Knife → Mortal Blow to finish.
+      With Executioner you get +2 AP on kill to reposition or hit another target.
+  - title: "Control Turn"
+    description: |
+      Chloroform a mage (strips magic armour + sleep, no damage = no wakeup) →
+      Chicken Claw + Rupture Tendons on a melee bruiser → Cloak and Dagger
+      to safety or stealth with Chameleon Cloak.
+  - title: "AoE Turn"
+    description: |
+      Fan of Knives in a cluster → Sawtooth Knife → auto-attack backstabs.
+      Use Sleeping Arms to disarm weapon-users. Terrifying Cruelty for AoE
+      fear once physical armour is stripped.
+
+equipment:
+  - slot: "Weapon"
+    name: "Dual Daggers (highest Finesse scaling)"
+    stats: "+Finesse, +Crit Chance, +Scoundrel, +Warfare"
+    notes: "Daggers guarantee backstab crits. Look for +Dual Wielding on off-hand."
+  - slot: "Armor"
+    name: "Finesse-based Medium Armour"
+    stats: "+Finesse, +Scoundrel, +Warfare, +Wits"
+    notes: "Balance physical and magic armour for CC protection."
+  - slot: "Helmet"
+    name: "Finesse Helm with +Wits"
+    stats: "+Finesse, +Wits, +Initiative"
+    notes: "Going first lets you delete a threat before they act."
+  - slot: "Accessories"
+    name: "Rings/Amulet with Finesse and Scoundrel"
+    stats: "+Finesse, +Scoundrel, +Crit Chance, +Initiative"
+    notes: "Amulet with +Scoundrel skills is extremely valuable."
+  - slot: "Boots"
+    name: "Boots of Speed"
+    stats: "+Finesse, +Movement Speed, +Scoundrel"
+    notes: "Movement speed is critical for getting behind targets."
+
+party_synergy: |
+  Works best in a party with at least one other physical damage dealer to help
+  strip physical armour before the Assassin goes in. Pairs well with the Eternal
+  Warrior or Ranger who softens up front-liners. A Summoner providing buffs
+  (Supercharger, Power Infusion) makes the Assassin even deadlier. Avoid pure
+  magic parties — the Assassin does exclusively physical damage.
+
+tips:
+  - "Backstabs automatically crit — you don't need high Wits for crit chance, but it helps initiative."
+  - "Chameleon Cloak lets you go invisible and skip enemy turns safely while waiting for cooldowns."
+  - "Guerrilla gives +40% damage from stealth — use Chameleon Cloak then backstab for insane burst."
+  - "Rupture Tendons + Chicken Claw is one of the best combos in the game — chicken runs and bleeds to death."
+  - "Adrenaline gives 2 AP now but costs 2 AP next turn — plan accordingly or use Cloak and Dagger to escape."
+  - "Keep Chloroform ready for enemy mages — it strips magic armour AND puts them to sleep."
+
+warnings:
+  - "Very fragile — if caught without armour or escape skills, you die fast. Always have an exit plan."
+  - "Useless against enemies you can't get behind (backed against walls). Use Teleportation to reposition them."
+  - "AP debt from Adrenaline is brutal if you don't kill your target. Don't gamble on close kills."
+  - "This build requires good positioning awareness. Not recommended for first-time players."
+
+notes:
+  - "Core identity: delete one enemy per turn from stealth/backstab"
+  - "Warfare scales physical damage better than Scoundrel past the first few points"
+  - "Scoundrel increases crit multiplier and grants movement skills — both valuable"
+  - "Dual Wielding gives dodge chance and damage — worth investing after Warfare/Scoundrel"

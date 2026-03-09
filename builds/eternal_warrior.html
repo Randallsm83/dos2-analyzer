@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternal Warrior Build | Divinity: Original Sin 2</title>
+    <style>
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --accent: #e94560;
+            --accent-secondary: #533483;
+            --text-primary: #eaeaea;
+            --text-secondary: #a0a0a0;
+            --gold: #f4c430;
+            --green: #4ecca3;
+            --blue: #00d9ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .build-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+        }
+
+        .stat-card h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--accent-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2::before {
+            content: "◆";
+            color: var(--gold);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .priority-list {
+            list-style: none;
+        }
+
+        .priority-list li {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border-left: 3px solid var(--green);
+        }
+
+        .priority-list .number {
+            background: var(--accent);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .priority-list .content {
+            flex: 1;
+        }
+
+        .priority-list .name {
+            font-weight: bold;
+            color: var(--blue);
+        }
+
+        .priority-list .target {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .priority-list .desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .talent-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .talent-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .talent-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .talent-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-secondary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .talent-name {
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .talent-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .skills-section h4 {
+            color: var(--blue);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skills-section h4:first-child {
+            margin-top: 0;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--accent-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+        }
+
+        .skill-tag.core {
+            background: var(--accent);
+            font-weight: bold;
+        }
+
+        .playstyle-box {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--accent-secondary) 100%);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .turn-example {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .turn-example h4 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .equip-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .equip-item .type {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .equip-item .name {
+            color: var(--gold);
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .equip-item .stats {
+            color: var(--green);
+            font-size: 0.9rem;
+        }
+
+        .equip-item .notes {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .tip-box {
+            background: linear-gradient(90deg, rgba(78, 204, 163, 0.1), transparent);
+            border-left: 4px solid var(--green);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .tip-box strong {
+            color: var(--green);
+        }
+
+        .warning-box {
+            background: linear-gradient(90deg, rgba(233, 69, 96, 0.1), transparent);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .warning-box strong {
+            color: var(--accent);
+        }
+
+        .synergy-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .synergy-card p {
+            margin-bottom: 0.5rem;
+        }
+
+        .notes-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .notes-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .notes-list li::before {
+            content: "▸";
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--accent-secondary);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Eternal Warrior</h1>
+        </header>
+        <div class="build-overview">
+            <div class="stat-card">
+                <h3>Race</h3>
+                <div class="value">Elf</div>
+            </div>
+            <div class="stat-card">
+                <h3>Starting Class</h3>
+                <div class="value">Fighter</div>
+            </div>
+            <div class="stat-card">
+                <h3>Primary Attribute</h3>
+                <div class="value">Strength</div>
+            </div>
+        </div>
+        <section>
+            <h2>Why This Build Works</h2>
+            <div class="card">
+                <p>The Eternal Warrior is a two-handed melee juggernaut that refuses to die. By stacking
+Warfare for physical damage scaling and dipping into Necromancer for passive lifesteal,
+every point of damage you deal heals you. Combine this with Living Armour to convert
+that healing into magic armour, and you become nearly unkillable while cleaving through
+entire encounters. Elf is ideal for Flesh Sacrifice (+10% damage, +1 AP, free blood
+surface for Elemental Affinity Necro casts) but any race works.</p><br>
+            </div>
+        </section>
+        <section>
+            <h2>Attributes</h2>
+            <div class="card">
+                <ul class="priority-list">
+                    <li>
+                        <span class="number">1</span>
+                        <div class="content">
+                            <span class="name">Strength</span>
+                            <span class="target">→ 40</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">2</span>
+                        <div class="content">
+                            <span class="name">Memory</span>
+                            <span class="target">→ As needed</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">3</span>
+                        <div class="content">
+                            <span class="name">Wits</span>
+                            <span class="target">→ Dump remaining</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">4</span>
+                        <div class="content">
+                            <span class="name">Constitution</span>
+                            <span class="target">→ As needed</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section>
+            <h2>Abilities (Priority Order)</h2>
+            <div class="card">
+                <ul class="priority-list">
+                    <li>
+                        <span class="number">1</span>
+                        <div class="content">
+                            <span class="name">Warfare</span>
+                            <span class="target">→ Max</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">2</span>
+                        <div class="content">
+                            <span class="name">Necromancer</span>
+                            <span class="target">→ 3</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">3</span>
+                        <div class="content">
+                            <span class="name">Two Handed</span>
+                            <span class="target">→ Dump remaining</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">4</span>
+                        <div class="content">
+                            <span class="name">Polymorph</span>
+                            <span class="target">→ 2</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">5</span>
+                        <div class="content">
+                            <span class="name">Scoundrel</span>
+                            <span class="target">→ 1</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section>
+            <h2>Talents</h2>
+            <div class="card">
+                <div class="talent-grid">
+                    <div class="talent-item">
+                        <div class="talent-icon">⚔️</div>
+                        <div>
+                            <div class="talent-name">Executioner</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🛡️</div>
+                        <div>
+                            <div class="talent-name">Living Armour</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">💥</div>
+                        <div>
+                            <div class="talent-name">Hothead</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🗡️</div>
+                        <div>
+                            <div class="talent-name">Opportunist</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">♟️</div>
+                        <div>
+                            <div class="talent-name">The Pawn</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">📈</div>
+                        <div>
+                            <div class="talent-name">Bigger and Better</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Skills</h2>
+            <div class="two-column">
+                <div class="card skills-section">
+                    <h4>Core Skills</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag core">Battering Ram</span>
+                        <span class="skill-tag core">Battle Stomp</span>
+                        <span class="skill-tag core">Whirlwind</span>
+                        <span class="skill-tag core">Phoenix Dive</span>
+                        <span class="skill-tag core">Enrage</span>
+                        <span class="skill-tag core">Onslaught</span>
+                        <span class="skill-tag core">Challenge</span>
+                        <span class="skill-tag core">Bone Cage</span>
+                    </div>
+                </div>
+                <div class="card skills-section">
+                    <h4>Optional / Situational</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag">Overpower</span>
+                        <span class="skill-tag">Thick of the Fight</span>
+                        <span class="skill-tag">Blitz Attack</span>
+                        <span class="skill-tag">Living on the Edge</span>
+                        <span class="skill-tag">Death Wish</span>
+                        <span class="skill-tag">Shackles of Pain</span>
+                        <span class="skill-tag">Tentacle Lash</span>
+                        <span class="skill-tag">Bull Horns</span>
+                        <span class="skill-tag">Adrenaline</span>
+                        <span class="skill-tag">Crippling Blow</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Playstyle</h2>
+            <div class="playstyle-box">
+                <div class="turn-example">
+                    <h4>Opening Turn</h4>
+                    <p>Flesh Sacrifice (Elf) → Enrage → Phoenix Dive into clustered enemies →
+Whirlwind for massive AoE crits. Necro lifesteal + Living Armour restores
+both HP and magic armour from the damage dealt.</p>
+                </div>
+                <div class="turn-example">
+                    <h4>Sustain Turn</h4>
+                    <p>Bone Cage (scales with nearby corpses for huge physical armour) →
+Battering Ram or Battle Stomp to knock down key targets. Use Onslaught
+on high-priority single targets.</p>
+                </div>
+                <div class="turn-example">
+                    <h4>Burst/Finisher</h4>
+                    <p>Adrenaline → Onslaught or Whirlwind → Executioner triggers +2 AP on kill →
+chain into another attack. Death Wish + Living on the Edge for desperate
+last-stand damage when low HP.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Equipment</h2>
+            <div class="card">
+                <div class="equipment-grid">
+                    <div class="equip-item">
+                        <div class="type">Weapon</div>
+                        <div class="name">Two-Handed Axe/Sword (highest damage)</div>
+                        <div class="stats">+Crit Chance, +Warfare, +Strength, +Two-Handed</div>
+                        <div class="notes">Axes have higher crit multiplier; swords have cleave. Both work.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Armor</div>
+                        <div class="name">Strength-based Heavy Armour</div>
+                        <div class="stats">+Strength, +Warfare, +Constitution, +Necromancer</div>
+                        <div class="notes">Prioritize physical armour; magic armour comes from Living Armour.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Helmet</div>
+                        <div class="name">Heavy Helm</div>
+                        <div class="stats">+Strength, +Warfare, +Wits</div>
+                        <div class="notes">Wits bonus helps maintain Hothead crit chance.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Accessories</div>
+                        <div class="name">Belt of Strength / Ring of Warfare</div>
+                        <div class="stats">+Strength, +Warfare, +Crit Chance</div>
+                        <div class="notes">Look for +Necromancer on accessories as a bonus.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Boots</div>
+                        <div class="name">Heavy Boots with movement</div>
+                        <div class="stats">+Strength, +Movement Speed</div>
+                        <div class="notes">Movement speed reduces AP cost of positioning.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Party Synergy</h2>
+            <div class="synergy-card">
+                <p>Pairs exceptionally with a dedicated magic damage dealer (Pyro/Geo or Aero/Hydro)
+since this build handles all physical damage needs. A support with Fortify and
+Armour of Frost helps in the first 1-2 turns before the Eternal Warrior&#x27;s self-healing
+ramps up. Also combos well with a Summoner who can Supercharge or Power Infuse
+the warrior for even more devastating AoE turns.</p>
+            </div>
+        </section>
+        <section>
+            <h2>Tips</h2>
+            <div class="tip-box">
+                <strong>Tip:</strong> Necromancer lifesteal heals based on damage dealt to Vitality, not armour. Strip armour first for maximum sustain.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Bone Cage is absurdly strong — each nearby corpse gives ~50% of your level in physical armour.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Enrage removes your ability to cast spells for 1 turn, so buff up BEFORE using it.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Living Armour converts 35% of all healing into magic armour — this includes Necro lifesteal.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Two-Handed weapon ability increases crit damage, making Enrage turns even more devastating.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> At level 16+ with high Warfare and Strength, Whirlwind can one-shot entire groups.
+            </div>
+        </section>
+        <section>
+            <h2>Warnings</h2>
+            <div class="warning-box">
+                <strong>Warning:</strong> Vulnerable to CC before you get Living Armour + high magic armour regen. Prioritize magic armour gear early.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Enrage prevents spell casting — don&#x27;t Enrage before you&#x27;ve used Bone Cage, Death Wish, etc.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> This build is AP-hungry. Don&#x27;t overextend positioning; let enemies come to you when possible.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Necromancer 3 is the sweet spot for lifesteal — going higher has diminishing returns vs more Warfare.
+            </div>
+        </section>
+        <section>
+            <h2>Build Notes</h2>
+            <div class="card">
+                <ul class="notes-list">
+                    <li>Core identity: unkillable melee AoE damage dealer with built-in sustain</li>
+                    <li>Warfare scales ALL physical damage, not just weapon skills — this includes Necro spells</li>
+                    <li>Elf racial is BiS for this build due to Flesh Sacrifice synergy</li>
+                </ul>
+            </div>
+        </section>
+        <footer>
+            <p>Eternal Warrior</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Divinity: Original Sin 2</p>
+        </footer>
+    </div>
+</body>
+</html>

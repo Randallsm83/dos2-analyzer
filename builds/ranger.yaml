@@ -1,0 +1,145 @@
+name: "Ranger"
+character: ""
+race: "Elf"
+starting_class: "Wayfarer"
+primary_attr: "finesse"
+
+description: |
+  The Ranger is the king of consistent, safe physical damage. Perched on high ground
+  with Huntsman bonus damage, firing Elemental Arrowheads-infused shots, this build
+  outputs staggering ranged damage from complete safety. Warfare scales all physical
+  damage (including ranged attacks), while Huntsman multiplies damage based on height
+  advantage. The result is a build that routinely hits for 2000+ damage per shot from
+  across the map. Elf is optimal for Flesh Sacrifice before burst turns.
+
+attributes:
+  finesse:
+    target: 40
+    priority: 1
+  wits:
+    target: "dump"
+    priority: 2
+  memory:
+    target: "as_needed"
+    priority: 3
+  constitution:
+    target: "as_needed"
+    priority: 4
+
+abilities:
+  warfare:
+    target: "max"
+    priority: 1
+  huntsman:
+    target: "dump"
+    priority: 2
+  ranged:
+    target: 5
+    priority: 3
+  scoundrel:
+    target: 1
+    priority: 4
+  pyrokinetic:
+    target: 2
+    priority: 5
+  geomancer:
+    target: 1
+    priority: 6
+
+talents:
+  - "Elemental Ranger"
+  - "Hothead"
+  - "Executioner"
+  - "The Pawn"
+  - "Far Out Man"
+  - "Bigger and Better"
+
+skills_core:
+  - "Elemental Arrowheads"
+  - "Ricochet"
+  - "Ballistic Shot"
+  - "Sky Shot"
+  - "Barrage"
+  - "First Aid"
+  - "Pin Down"
+  - "Tactical Retreat"
+
+skills_optional:
+  - "Arrow Spray"
+  - "Marksman's Fang"
+  - "Farsight"
+  - "Assassinate"
+  - "Adrenaline"
+  - "Peace of Mind"
+  - "Haste"
+  - "Teleportation"
+  - "Chameleon Cloak"
+  - "Flesh Sacrifice"
+
+playstyle:
+  - title: "Setup Turn"
+    description: |
+      Flesh Sacrifice (Elf) → Elemental Arrowheads (stand in blood from Flesh Sacrifice
+      for free) → Tactical Retreat to high ground → Peace of Mind for stat boost.
+      High ground + Huntsman = massive damage multiplier.
+  - title: "Damage Turn"
+    description: |
+      Ballistic Shot (bonus damage at range) → auto-attack → auto-attack.
+      From high ground with Elemental Ranger talent, each shot gets bonus
+      elemental damage based on surface under the target. Executioner AP
+      chains kills together.
+  - title: "Burst Turn"
+    description: |
+      Adrenaline → Sky Shot (huge single-hit) → Barrage (multi-hit) →
+      Arrow Spray (close range cone AoE). If target has < 50% HP, Marksman's
+      Fang or Assassinate for the execute.
+
+equipment:
+  - slot: "Weapon"
+    name: "Crossbow or Bow (highest damage)"
+    stats: "+Finesse, +Crit Chance, +Warfare, +Ranged"
+    notes: "Crossbows have higher base damage; bows are faster. Both scale identically."
+  - slot: "Armor"
+    name: "Finesse-based Medium Armour"
+    stats: "+Finesse, +Huntsman, +Warfare, +Wits"
+    notes: "You're at range so armour matters less — prioritize damage stats."
+  - slot: "Helmet"
+    name: "Finesse Helm"
+    stats: "+Finesse, +Wits, +Huntsman"
+    notes: "Wits for crit chance and initiative — Rangers want to go first."
+  - slot: "Accessories"
+    name: "Rings/Amulet with +Ranged or +Warfare"
+    stats: "+Finesse, +Ranged, +Warfare, +Crit Chance"
+    notes: "An amulet granting Huntsman skills saves memory slots."
+  - slot: "Boots"
+    name: "Boots with +Movement"
+    stats: "+Finesse, +Movement Speed"
+    notes: "Mobility for repositioning to high ground."
+
+party_synergy: |
+  The Ranger excels in mixed-damage parties because it provides reliable physical
+  damage from safety. Pairs perfectly with the Eternal Warrior (who draws aggro)
+  and the Assassin (both strip physical armour). Having a Summoner who can put
+  Incarnate in melee while the Ranger shoots from elevation is ideal. The Ranger
+  can also benefit from surfaces created by mages — Elemental Arrowheads + standing
+  in fire/poison gives free bonus damage to every shot.
+
+tips:
+  - "Huntsman bonus only applies when YOU are higher than the target — not the other way around."
+  - "Elemental Arrowheads lets you infuse shots with the surface you're standing on — blood surface from Flesh Sacrifice is free."
+  - "Ballistic Shot does more damage the farther you are from the target — stay back."
+  - "Tactical Retreat is both escape AND positioning — use it to get to high ground, not just to flee."
+  - "Elemental Ranger talent adds extra damage based on the surface under your TARGET, not you."
+  - "At high levels, a single Sky Shot from elevation can do 3000+ damage with crits."
+
+warnings:
+  - "If enemies close the gap, your damage drops significantly. Always maintain range."
+  - "No innate sustain — rely on First Aid and party heals. Don't get caught alone."
+  - "Elemental Arrowheads requires a surface — if the ground is clean, you lose your elemental damage."
+  - "Huntsman points are wasted on flat terrain. If the map has no elevation, Warfare is strictly better."
+
+notes:
+  - "Core identity: safe, consistent, devastating ranged physical damage"
+  - "Warfare > Huntsman for raw scaling, but Huntsman is multiplicative from high ground"
+  - "Ranged ability increases crit chance with ranged weapons — diminishing returns past 5"
+  - "One of the safest builds in the game — rarely takes damage if positioned well"

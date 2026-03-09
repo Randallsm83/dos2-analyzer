@@ -1,0 +1,154 @@
+name: "Death Knight (Necro/Pyro)"
+character: ""
+race: "Elf"
+starting_class: "Wizard"
+primary_attr: "intelligence"
+
+description: |
+  The Death Knight is a devastating hybrid that combines Necromancer's physical damage
+  spells and lifesteal with Pyrokinetic's explosive fire damage and powerful buffs.
+  The key insight is Corpse Explosion — a Pyro spell that deals PHYSICAL damage scaling
+  with the corpse's max HP, not your stats. Combined with Necro's passive lifesteal,
+  Mass Corpse Explosion can heal you to full while nuking entire encounters. You also
+  get access to both Pyro buffs (Haste, Peace of Mind) and Necro's survival kit (Living
+  on the Edge, Death Wish, Bone Cage). Elf is ideal — Flesh Sacrifice creates blood
+  for Elemental Affinity Necro casts, and the +10% damage amplifies everything.
+
+attributes:
+  intelligence:
+    target: 40
+    priority: 1
+  wits:
+    target: "dump"
+    priority: 2
+  memory:
+    target: "as_needed"
+    priority: 3
+  constitution:
+    target: "as_needed"
+    priority: 4
+
+abilities:
+  warfare:
+    target: "max"
+    priority: 1
+  pyrokinetic:
+    target: "dump"
+    priority: 2
+  necromancer:
+    target: 5
+    priority: 3
+  scoundrel:
+    target: 2
+    priority: 4
+  polymorph:
+    target: 1
+    priority: 5
+  aerotheurge:
+    target: 2
+    priority: 6
+
+talents:
+  - "Savage Sortilege"
+  - "Elemental Affinity"
+  - "Executioner"
+  - "Hothead"
+  - "Living Armour"
+  - "Bigger and Better"
+
+skills_core:
+  - "Corpse Explosion"
+  - "Mass Corpse Explosion"
+  - "Mosquito Swarm"
+  - "Infect"
+  - "Fireball"
+  - "Laser Ray"
+  - "Peace of Mind"
+  - "Bone Cage"
+
+skills_optional:
+  - "Haste"
+  - "Searing Daggers"
+  - "Spontaneous Combustion"
+  - "Supernova"
+  - "Decaying Touch"
+  - "Living on the Edge"
+  - "Death Wish"
+  - "Shackles of Pain"
+  - "Blood Sucker"
+  - "Grasp of the Starved"
+  - "Teleportation"
+  - "Adrenaline"
+  - "Flesh Sacrifice"
+
+playstyle:
+  - title: "Setup Turn"
+    description: |
+      Flesh Sacrifice (Elf) → Peace of Mind → Haste on self or key ally.
+      Position near blood surface (from Flesh Sacrifice) for Elemental Affinity
+      on Necro spells. Open with Mosquito Swarm + Infect to start dealing
+      physical damage and healing via Necro lifesteal.
+  - title: "Explosion Turn"
+    description: |
+      After allies or AoE have created corpses — Teleport corpses into enemy
+      clusters → Corpse Explosion or Mass Corpse Explosion for massive physical
+      AoE damage. This scales with corpse HP, not your stats, so beefy enemy
+      corpses deal insane damage. Necro lifesteal heals you from all of it.
+  - title: "Dual Damage Turn"
+    description: |
+      Fireball + Laser Ray for fire damage (strips magic armour) → Mosquito
+      Swarm + Infect for physical damage (strips physical armour). This build
+      uniquely threatens BOTH armour types, making it effective against any
+      enemy composition. Death Wish + Living on the Edge for emergency burst.
+
+equipment:
+  - slot: "Weapon"
+    name: "Staff (Fire)"
+    stats: "+Intelligence, +Pyrokinetic, +Warfare, +Crit Chance"
+    notes: "Fire staff for Pyro consistency. Staff auto-attacks scale with Int and deal fire damage."
+  - slot: "Armor"
+    name: "Intelligence Robes"
+    stats: "+Intelligence, +Pyrokinetic, +Necromancer, +Wits"
+    notes: "Balance Pyro and Necro bonuses. Warfare on gear is also excellent."
+  - slot: "Helmet"
+    name: "Intelligence Hat"
+    stats: "+Intelligence, +Wits, +Pyrokinetic"
+    notes: "Wits for Savage Sortilege crits on both fire and necro spells."
+  - slot: "Accessories"
+    name: "Rings/Amulet with +Pyro or +Necro"
+    stats: "+Intelligence, +Pyrokinetic, +Necromancer, +Crit Chance"
+    notes: "Amulet granting Necro or Pyro skills stretches your memory."
+  - slot: "Boots"
+    name: "Intelligence Boots"
+    stats: "+Intelligence, +Movement Speed"
+    notes: "Positioning for Corpse Explosion and Supernova placement."
+
+party_synergy: |
+  The Death Knight is the most versatile caster in the game because it deals BOTH
+  physical and magic damage. It fits in any party composition — physical parties
+  benefit from the Necro spells and Corpse Explosions, while magic parties benefit
+  from the Pyro damage. Pairs especially well with the Eternal Warrior (who creates
+  corpses for Corpse Explosion) and the Stormchaser (who handles CC while you nuke).
+  The Summoner's Incarnate dying also creates a corpse you can explode. Teleportation
+  lets you move corpses into optimal positions before detonating them.
+
+tips:
+  - "Corpse Explosion deals physical damage scaled to the CORPSE's max HP — exploding a boss corpse is devastating."
+  - "Mass Corpse Explosion is one of the strongest source skills — it detonates EVERY corpse on the field."
+  - "Teleport corpses into enemy clusters before detonating them. This is a core tactic."
+  - "Warfare scales ALL your damage — physical (Necro) and elemental (Pyro with staff). It's your #1 stat."
+  - "Necro lifesteal applies to Corpse Explosion damage. Blowing up 5 corpses can heal you to full."
+  - "Living Armour converts Necro lifesteal to magic armour — you self-sustain on both armour types."
+  - "This build has more skills than memory slots. Prioritize based on the encounter and respec as needed."
+
+warnings:
+  - "Corpse Explosion damages allies in the AoE — position carefully or Teleport corpses away from friendlies."
+  - "Fire and Necro compete for AP. Plan your turns — don't try to cast everything every round."
+  - "Early game is awkward because you split between two damage types. Focus Necro first, add Pyro mid-game."
+  - "Mass Corpse Explosion costs Source Points — save them for fights with lots of corpses for maximum value."
+
+notes:
+  - "Core identity: hybrid damage dealer that threatens both armour types and self-sustains"
+  - "Corpse Explosion is the signature move — physical AoE that scales with corpse HP, not your stats"
+  - "Warfare scales EVERYTHING when using a staff — physical Necro spells AND elemental Pyro spells"
+  - "One of the few builds that's effective against any enemy regardless of their armour distribution"

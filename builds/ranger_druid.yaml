@@ -1,0 +1,159 @@
+name: "Ranger-Druid — Hybrid Summoner/Archer Build for Full Party Play"
+character: "Adelliah"
+race: "Custom Elf"
+starting_class: "Wayfarer"
+primary_attr: "finesse"
+
+description: |
+  The Ranger-Druid is the Swiss army knife of DOS2. By combining Summoning (for the
+  Champion Incarnate) with a Finesse-based bow, you get a build that deals strong
+  physical damage at range while fielding a powerful summon AND providing the full
+  druid utility toolkit — Fortify, Armour of Frost, Haste, Teleportation, Restoration.
+  The key insight: summons scale from Summoning ability level, not Intelligence, so
+  you invest purely in Finesse for bow damage while your Incarnate scales independently.
+  Buff/support spells also scale from ability level, not attributes — so you get the
+  entire druid toolkit essentially for free. Elf is ideal for Flesh Sacrifice creating
+  a blood surface to summon a physical-damage Blood Incarnate.
+
+attributes:
+  finesse:
+    target: 40
+    priority: 1
+  memory:
+    target: "as_needed"
+    priority: 2
+  wits:
+    target: "dump"
+    priority: 3
+
+abilities:
+  summoning:
+    target: 10
+    priority: 1
+  warfare:
+    target: 10
+    priority: 2
+  huntsman:
+    target: 3
+    priority: 3
+  geomancer:
+    target: 2
+    priority: 4
+  hydrosophist:
+    target: 2
+    priority: 5
+  aerotheurge:
+    target: 2
+    priority: 6
+  pyrokinetic:
+    target: 1
+    priority: 7
+  scoundrel:
+    target: 1
+    priority: 8
+  ranged:
+    target: "dump"
+    priority: 9
+
+talents:
+  - "Far Out Man"
+  - "Elemental Ranger"
+  - "Executioner"
+  - "All Skilled Up"
+  - "Pet Pal"
+  - "Hothead"
+
+skills_core:
+  - "Conjure Incarnate"
+  - "Power Infusion"
+  - "Farsight Infusion"
+  - "Tactical Retreat"
+  - "First Aid"
+  - "Teleportation"
+  - "Fortify"
+  - "Armour of Frost"
+  - "Haste"
+  - "Flesh Sacrifice"
+
+skills_optional:
+  - "Shadow Infusion"
+  - "Warp Infusion"
+  - "Elemental Totem"
+  - "Rallying Cry"
+  - "Dominate Mind"
+  - "Supercharger"
+  - "Ballistic Shot"
+  - "Sky Shot"
+  - "Arrow Storm"
+  - "Peace of Mind"
+  - "Uncanny Evasion"
+  - "Restoration"
+  - "Adrenaline"
+
+playstyle:
+  - title: "Turn 1 — Summon & Shoot"
+    description: |
+      Flesh Sacrifice (creates blood surface) → Conjure Incarnate on blood
+      (physical-damage Blood Incarnate) → Power Infusion → Farsight Infusion →
+      shoot with remaining AP. The Incarnate Champion at Summoning 10 is
+      essentially a 5th party member that acts on your turn.
+  - title: "Turn 2+ — Sustained Damage & Utility"
+    description: |
+      Maintain Incarnate if it dies. Drop Elemental Totems on surfaces for free
+      damage. Fire arrows at priority targets. Weave in utility as the party
+      needs it — Fortify the tank, Teleport enemies into clusters, Haste your
+      rogue, Armour of Frost on the CC'd mage.
+  - title: "Burst Turn"
+    description: |
+      Adrenaline → Ballistic Shot (bonus damage at range) → Sky Shot →
+      auto-attack. With Executioner, a kill grants +2 AP for another shot.
+      Supercharger on the Incarnate or Eternal Warrior for a devastating
+      follow-up on their turn.
+
+equipment:
+  - slot: "Weapon"
+    name: "Bow / Crossbow"
+    stats: "Highest damage available, +Finesse, +Warfare, +Crit Chance"
+    notes: "Crossbow for higher base damage, bow for speed. Both work."
+  - slot: "Armor"
+    name: "Finesse-based Medium Armour"
+    stats: "+Summoning, +Warfare, +Finesse, +Wits"
+    notes: "Summoning bonuses on gear push past 10 for even stronger summons."
+  - slot: "Accessories"
+    name: "+Summoning gear (Rings/Amulet)"
+    stats: "+Summoning, +Finesse, +Warfare, +Memory"
+    notes: "Memory helps — this build memorizes skills from 6+ schools."
+  - slot: "Runes"
+    name: "Thunder / Masterwork Runes"
+    stats: "+Wits, +Crit Chance, or raw damage"
+    notes: "Thunder runes for crit chance, Masterwork for raw physical damage."
+
+party_synergy: |
+  As the Ranger-Druid, you're the ultimate flex pick — physical damage via bow,
+  flexible elemental damage via Incarnate, and a full support toolkit. Your other
+  3 party members should cover: a Tank (Eternal Warrior) to absorb aggro while you
+  and your Incarnate deal damage, a Dedicated Mage (Stormchaser/Tidalist) for magic
+  damage to strip magic armour, and a Rogue or second damage dealer (Assassin) who
+  benefits from your Haste, Fortify, and Supercharger buffs.
+
+tips:
+  - "Skip Intelligence entirely — summons don't scale with Int, and utility spells scale with ability level, not attributes."
+  - "Flesh Sacrifice creates a blood surface — always summon Incarnate on it for a physical-damage Blood Incarnate."
+  - "Summon on surfaces for different Incarnates: Fire = Fire, Poison = Poison, Water = Water, Blood = Physical."
+  - "Summoning is always the ranged build because summons eat your AP — you can't afford to also reposition in melee."
+  - "All Skilled Up gets you to Summoning 10 one level earlier — huge value for this build."
+  - "Far Out Man adds +2m to ALL attacks including bow shots — lets you stay safer than any other ranger."
+  - "Supercharger works on any ally, not just summons — buff your Eternal Warrior before their Enrage/Whirlwind turn."
+  - "Elemental Totem on a fire surface shoots fireballs. On water it shoots ice. Free extra damage every turn."
+
+warnings:
+  - "Before Summoning 10, the Incarnate is weak. Your bow carries the early game — lean on it."
+  - "Memory management is brutal. You want skills from 6+ schools. Plan carefully and consider All Skilled Up + Mnemonic."
+  - "If the Incarnate dies mid-fight, re-summoning costs your entire turn. Protect it with Fortify/Armour of Frost."
+  - "This build does less personal damage than a pure Ranger. Your power is versatility, not raw numbers."
+
+notes:
+  - "Core identity: ranged physical damage + Champion Incarnate + full druid support toolkit"
+  - "Intelligence is a trap — summons scale from Summoning level, not Int"
+  - "Warfare scales bow damage multiplicatively — it's better than Huntsman point-for-point on flat ground"
+  - "The original build guide HTML is at builds/ranger_druid.html for reference"

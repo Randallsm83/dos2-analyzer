@@ -8,10 +8,9 @@ dist/
 build/
 .venv/
 
-# Generated reports
-*.html
+# Generated reports (root-level analysis output)
+/*.html
 character_reports/
-builds/
 
 # IDE
 .vscode/

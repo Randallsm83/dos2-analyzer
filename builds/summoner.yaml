@@ -1,0 +1,153 @@
+name: "Summoner"
+character: ""
+race: "Elf"
+starting_class: "Conjurer"
+primary_attr: "intelligence"
+
+description: |
+  The Summoner is the most unique build in DOS2. Rush Summoning to 10 ASAP to unlock
+  the Champion Incarnate — a massively powerful summon that adapts its element to whatever
+  surface it's summoned on. The Incarnate essentially becomes a 5th party member that
+  can tank, deal damage, and CC. Once Summoning is maxed, the Summoner becomes a support
+  powerhouse with spare points for healing, buffing, and utility from multiple schools.
+  Elf is strong for Flesh Sacrifice (blood surface = Power Incarnate with lifesteal),
+  but any race works since the summon does most of the fighting.
+
+attributes:
+  intelligence:
+    target: "dump"
+    priority: 2
+  memory:
+    target: "as_needed"
+    priority: 1
+  wits:
+    target: "dump"
+    priority: 3
+  constitution:
+    target: "as_needed"
+    priority: 4
+
+abilities:
+  summoning:
+    target: 10
+    priority: 1
+  hydrosophist:
+    target: 3
+    priority: 2
+  pyrokinetic:
+    target: 2
+    priority: 3
+  leadership:
+    target: "dump"
+    priority: 4
+  necromancer:
+    target: 2
+    priority: 5
+  aerotheurge:
+    target: 2
+    priority: 6
+  geomancer:
+    target: 1
+    priority: 7
+
+talents:
+  - "Far Out Man"
+  - "Elemental Affinity"
+  - "Mnemonic"
+  - "The Pawn"
+  - "Bigger and Better"
+  - "Savage Sortilege"
+
+skills_core:
+  - "Conjure Incarnate"
+  - "Elemental Totem"
+  - "Dimensional Bolt"
+  - "Farsight Infusion"
+  - "Power Infusion"
+  - "Shadow Infusion"
+  - "Rallying Cry"
+  - "Supercharger"
+
+skills_optional:
+  - "Dominate Mind"
+  - "Soul Mate"
+  - "Cannibalise"
+  - "Planar Gateway"
+  - "Armour of Frost"
+  - "Restoration"
+  - "Fortify"
+  - "Haste"
+  - "Peace of Mind"
+  - "Teleportation"
+  - "Rain"
+  - "Flesh Sacrifice"
+
+playstyle:
+  - title: "Summon Turn"
+    description: |
+      Flesh Sacrifice (Elf, creates blood surface) → Conjure Incarnate on blood
+      (creates Power Incarnate with lifesteal and physical damage). Then Power
+      Infusion + Farsight Infusion to supercharge the Incarnate's damage and
+      range. The Champion Incarnate at Summoning 10 is absurdly strong.
+  - title: "Support Turn"
+    description: |
+      Supercharger on the Incarnate or a party member for massive damage boost →
+      Rallying Cry to restore physical and magic armour to nearby allies →
+      Haste/Peace of Mind buffs. Heal with Restoration if needed.
+  - title: "Utility Turn"
+    description: |
+      Elemental Totem on a surface for a free damage-dealing totem →
+      Teleportation to reposition enemies → Dominate Mind for charming
+      enemies → Rain to create water surfaces for water Incarnate or
+      Stormchaser combos.
+
+equipment:
+  - slot: "Weapon"
+    name: "Staff (any element) or Wand + Shield"
+    stats: "+Intelligence, +Summoning, +Crit Chance"
+    notes: "Wand + Shield for survivability since you're a support. Staff if you want to auto-attack."
+  - slot: "Armor"
+    name: "Intelligence Robes"
+    stats: "+Intelligence, +Summoning, +Constitution"
+    notes: "Summoning bonuses on gear push you past 10 — your summons scale even higher."
+  - slot: "Helmet"
+    name: "Intelligence Hat with +Summoning"
+    stats: "+Intelligence, +Summoning, +Memory"
+    notes: "Memory is important — this build memorizes skills from many schools."
+  - slot: "Accessories"
+    name: "Rings/Amulet with +Summoning"
+    stats: "+Summoning, +Intelligence, +Memory"
+    notes: "Every +1 Summoning past 10 still makes your summons stronger."
+  - slot: "Boots"
+    name: "Intelligence Boots"
+    stats: "+Intelligence, +Movement Speed"
+    notes: "Movement matters for positioning Incarnate summons on the right surfaces."
+
+party_synergy: |
+  The Summoner is the ultimate team player. The Incarnate acts as a 5th party member
+  that can be tailored to any situation by summoning on different surfaces. Fire
+  Incarnate pairs with the Pyro/Geo Mage, water Incarnate with the Stormchaser.
+  Supercharger and buffs (Haste, Peace of Mind) make any party member dramatically
+  stronger. The Summoner fills gaps — if the party needs healing, spec some Hydro.
+  If it needs CC, grab Aero. The Incarnate handles the rest.
+
+tips:
+  - "Rush Summoning to 10 before anything else. The jump from 9 to 10 is the biggest power spike in the game."
+  - "Incarnate element depends on the surface it's summoned on — blood (physical), fire, water, poison, electric, etc."
+  - "Totems also adapt to surfaces — an Elemental Totem on fire shoots fireballs."
+  - "Power Infusion gives your Incarnate a Whirlwind-like AoE attack — incredibly strong."
+  - "Supercharger works on ANY character, not just summons — use it on your Eternal Warrior before their Enrage turn."
+  - "After Summoning 10, spread points into support schools — you become a jack-of-all-trades."
+  - "Soul Mate links you to an ally — when you heal yourself, they heal too. Great for sustain."
+
+warnings:
+  - "Before Summoning 10, the Incarnate is mediocre. The early game can feel weak."
+  - "If the Incarnate dies, you spend your whole turn re-summoning it. Protect it."
+  - "This build doesn't deal much personal damage — your power comes from the Incarnate and buffs."
+  - "Memory management is tight — you want skills from 4-5 schools. Plan your memory carefully."
+
+notes:
+  - "Core identity: summon a Champion Incarnate as a 5th party member, then buff and support"
+  - "Summoning 10 is the #1 priority — nothing else matters until you hit this breakpoint"
+  - "After 10 Summoning, this build becomes the best support in the game"
+  - "Leadership aura is a nice dump stat — +dodge and +resistances to nearby allies"

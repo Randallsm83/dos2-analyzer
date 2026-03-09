@@ -1,0 +1,153 @@
+name: "Tidalist"
+character: ""
+race: "Lizard"
+starting_class: "Enchanter"
+primary_attr: "intelligence"
+
+description: |
+  The Tidalist is the dedicated healer and magic armour support of DOS2. Hydrosophist
+  scales both healing output AND water/ice damage, making this the only school where
+  your support spells and damage spells scale from the same stat. Armour of Frost is
+  the best defensive spell in the game (restores magic armour AND cleanses CC), while
+  Restoration and Healing Ritual keep the party alive. On offense, the Tidalist freezes
+  and chills enemies, pairs with Aerotheurge for devastating water+lightning combos,
+  and provides Rain for surface control. Five-Star Diner makes food healing insanely
+  strong. Lizard is solid for the extra fire resistance helping a squishy mage, but
+  any race works.
+
+attributes:
+  intelligence:
+    target: 40
+    priority: 1
+  memory:
+    target: "as_needed"
+    priority: 2
+  wits:
+    target: "dump"
+    priority: 3
+  constitution:
+    target: "as_needed"
+    priority: 4
+
+abilities:
+  hydrosophist:
+    target: "max"
+    priority: 1
+  aerotheurge:
+    target: 3
+    priority: 2
+  warfare:
+    target: "dump"
+    priority: 3
+  necromancer:
+    target: 2
+    priority: 4
+  geomancer:
+    target: 1
+    priority: 5
+  scoundrel:
+    target: 1
+    priority: 6
+
+talents:
+  - "Five-Star Diner"
+  - "Savage Sortilege"
+  - "Living Armour"
+  - "Elemental Affinity"
+  - "Mnemonic"
+  - "Bigger and Better"
+
+skills_core:
+  - "Restoration"
+  - "Armour of Frost"
+  - "Healing Ritual"
+  - "Rain"
+  - "Hail Strike"
+  - "Winter Blast"
+  - "Ice Fan"
+  - "Mass Cleanse Wounds"
+
+skills_optional:
+  - "Deep Freeze"
+  - "Global Cooling"
+  - "Cryotherapy"
+  - "Ice Breaker"
+  - "Soothing Cold"
+  - "Healing Tears"
+  - "Teleportation"
+  - "Nether Swap"
+  - "Fortify"
+  - "Mend Metal"
+  - "Bone Cage"
+  - "Living on the Edge"
+
+playstyle:
+  - title: "Support Opener"
+    description: |
+      Armour of Frost on the most vulnerable ally → Restoration on anyone
+      at low HP → Rain (creates water surface for combos and EA activation).
+      Stand in water for Elemental Affinity — all Hydro spells cost 1 less AP.
+      With EA active, Restoration costs only 1 AP.
+  - title: "Freeze Turn"
+    description: |
+      Rain to create water surfaces → Ice Fan (1 AP with EA, freezes enemies
+      in water) → Hail Strike → Winter Blast. Frozen enemies can't act for
+      1 turn. Global Cooling chills everyone nearby. Chain freezes with
+      Deep Freeze on priority targets.
+  - title: "Emergency Turn"
+    description: |
+      Mass Cleanse Wounds (heals + removes negative statuses from all nearby
+      allies) → Armour of Frost on CC'd ally → Living on the Edge on someone
+      about to die → Cryotherapy to restore magic armour by consuming frozen
+      status. This build keeps the party standing through anything.
+
+equipment:
+  - slot: "Weapon"
+    name: "Wand + Shield (Intelligence)"
+    stats: "+Intelligence, +Hydrosophist, +Constitution"
+    notes: "Shield provides survivability — a dead healer heals nobody. Water wand preferred."
+  - slot: "Armor"
+    name: "Intelligence Robes"
+    stats: "+Intelligence, +Hydrosophist, +Constitution, +Memory"
+    notes: "Max Hydro on gear — it scales both healing AND damage. Memory for more skills."
+  - slot: "Helmet"
+    name: "Intelligence Hat"
+    stats: "+Intelligence, +Hydrosophist, +Memory"
+    notes: "Memory is important — healers need lots of memorized skills."
+  - slot: "Accessories"
+    name: "Rings/Amulet with +Hydrosophist"
+    stats: "+Intelligence, +Hydrosophist, +Constitution, +Initiative"
+    notes: "Going early in turn order lets you heal/cleanse before allies take more hits."
+  - slot: "Boots"
+    name: "Intelligence Boots"
+    stats: "+Intelligence, +Movement Speed, +Hydrosophist"
+    notes: "Movement speed for reaching allies who need healing."
+
+party_synergy: |
+  The Tidalist is the glue that holds any party together. Armour of Frost protects
+  the Eternal Warrior and Assassin from magical CC in the early turns. Restoration
+  keeps everyone topped off. Rain creates water surfaces that the Stormchaser can
+  electrify for stuns, and the Summoner can use for water Incarnate. The Tidalist
+  can also freeze enemies to set up physical damage combos (frozen enemies have
+  reduced physical armour when shattered). Works in both physical and magic parties.
+
+tips:
+  - "Armour of Frost is the best spell in the game — it restores magic armour AND removes frozen/stunned/shocked/etc."
+  - "Five-Star Diner doubles food/potion effects. A dinner roll that heals 500 HP now heals 1000. This is absurdly efficient."
+  - "Living Armour converts 35% of healing into magic armour — with high Hydro healing, your magic armour is always full."
+  - "Elemental Affinity in water makes Restoration cost 1 AP — you can heal twice per turn easily."
+  - "Hydrosophist scales BOTH healing and ice damage — unlike other schools, your support and damage share a stat."
+  - "Rain extinguishes fire — use it to save allies burning in Pyro mage fire surfaces."
+  - "Healing Ritual bounces between allies — position your party close together for maximum value."
+
+warnings:
+  - "Don't neglect your own damage. Pure healing with no damage makes fights take too long."
+  - "Rain creates water surfaces that enemies can electrify too — be aware of enemy Aerotheurge users."
+  - "Freezing enemies makes them immune to further water/ice damage while frozen — don't waste ice spells on frozen targets."
+  - "This build is very Memory-hungry. Plan your skill bar carefully and consider Mnemonic talent."
+
+notes:
+  - "Core identity: dedicated healer and magic armour support with ice damage and CC"
+  - "Hydrosophist is the only school that scales both healing and damage identically"
+  - "Five-Star Diner + food buffs = practically free full heals every fight"
+  - "The party member everyone takes for granted until they're not there"

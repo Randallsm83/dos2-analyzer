@@ -1,0 +1,152 @@
+name: "Stormchaser"
+character: ""
+race: "Lizard"
+starting_class: "Enchanter"
+primary_attr: "intelligence"
+
+description: |
+  The Stormchaser is the ultimate crowd-controller and magic damage dealer. Aerotheurge
+  provides Teleportation (the best utility spell in the game), chain lightning for AoE
+  damage, and shocking/stunned CC. Hydrosophist adds frozen/chilled CC, the best healing
+  in the game, and Armour of Frost for magic armour restoration. Together they create
+  a mage that can lock down entire encounters while dealing respectable damage and keeping
+  the party alive. This build also provides Teleport and Nether Swap — two of the most
+  impactful repositioning tools in the game.
+
+attributes:
+  intelligence:
+    target: 40
+    priority: 1
+  wits:
+    target: "dump"
+    priority: 2
+  memory:
+    target: "as_needed"
+    priority: 3
+  constitution:
+    target: "as_needed"
+    priority: 4
+
+abilities:
+  aerotheurge:
+    target: "max"
+    priority: 1
+  hydrosophist:
+    target: 5
+    priority: 2
+  warfare:
+    target: "dump"
+    priority: 3
+  scoundrel:
+    target: 2
+    priority: 4
+  necromancer:
+    target: 1
+    priority: 5
+  polymorph:
+    target: 1
+    priority: 6
+
+talents:
+  - "Savage Sortilege"
+  - "Elemental Affinity"
+  - "Hothead"
+  - "Far Out Man"
+  - "The Pawn"
+  - "Bigger and Better"
+
+skills_core:
+  - "Teleportation"
+  - "Nether Swap"
+  - "Chain Lightning"
+  - "Closed Circuit"
+  - "Pressure Spike"
+  - "Armour of Frost"
+  - "Restoration"
+  - "Rain"
+
+skills_optional:
+  - "Favourable Wind"
+  - "Blinding Radiance"
+  - "Shocking Touch"
+  - "Electric Discharge"
+  - "Superconductor"
+  - "Thunderstorm"
+  - "Evasive Aura"
+  - "Hail Strike"
+  - "Winter Blast"
+  - "Ice Fan"
+  - "Deep Freeze"
+  - "Global Cooling"
+  - "Healing Ritual"
+  - "Adrenaline"
+
+playstyle:
+  - title: "Control Opener"
+    description: |
+      Rain (creates water surfaces everywhere) → Chain Lightning or Closed Circuit
+      to shock/stun enemies standing in water. Teleport dangerous enemies into
+      clusters or off high ground. Nether Swap to reposition allies or put
+      an enemy in a terrible position.
+  - title: "Damage Turn"
+    description: |
+      Chain Lightning (bounces between targets) → Pressure Spike (detonates
+      water/blood for bonus damage) → auto-attack with Air staff. With
+      Elemental Affinity (stand in electrified water), Aero spells cost
+      1 less AP for insane spell chains.
+  - title: "Support Turn"
+    description: |
+      Armour of Frost on an ally about to get CC'd → Restoration for HP →
+      Favourable Wind for party movement speed. Rain to extinguish fire
+      surfaces burning your melee allies. This build flexes between
+      damage and support as needed.
+
+equipment:
+  - slot: "Weapon"
+    name: "Staff (Air or Water)"
+    stats: "+Intelligence, +Aerotheurge, +Crit Chance, +Warfare"
+    notes: "Air staff for consistent damage type; Water staff for healing bonus."
+  - slot: "Armor"
+    name: "Intelligence Robes"
+    stats: "+Intelligence, +Aerotheurge, +Hydrosophist, +Wits"
+    notes: "This build benefits from both Aero and Hydro bonuses on gear."
+  - slot: "Helmet"
+    name: "Intelligence Hat"
+    stats: "+Intelligence, +Wits, +Aerotheurge"
+    notes: "Wits for crit and initiative — controlling initiative order is powerful for CC."
+  - slot: "Accessories"
+    name: "Rings/Amulet with +Aero or +Hydro"
+    stats: "+Intelligence, +Aerotheurge, +Hydrosophist, +Crit Chance"
+    notes: "Teleportation Gloves (Fort Joy) are best-in-slot for a long time."
+  - slot: "Boots"
+    name: "Intelligence Boots"
+    stats: "+Intelligence, +Movement Speed"
+    notes: "Movement helps position for Closed Circuit (melee range AoE)."
+
+party_synergy: |
+  The Stormchaser is the most versatile party member — it deals magic damage, heals,
+  buffs, and controls the battlefield. Pairs perfectly with the Pyro/Geo Mage for
+  a full magic damage core. The Summoner benefits from rain/water surfaces (water
+  Incarnate). Be careful — Rain extinguishes fire, so coordinate with your Pyro mage.
+  The Stormchaser's healing and Armour of Frost support keep the Eternal Warrior
+  alive during the early turns before self-healing kicks in.
+
+tips:
+  - "Teleportation is the best spell in the game. Use it to cluster enemies for AoE, drop enemies off cliffs, or rescue allies."
+  - "Rain + any lightning spell = stunned enemies standing in water. This combo trivializes many encounters."
+  - "Elemental Affinity works with electrified water — stand in shocked water for -1 AP on Aero spells."
+  - "Pressure Spike deals bonus damage based on the surface — water and blood surfaces give huge bonuses."
+  - "Armour of Frost removes frozen/stunned/shocked from allies — it's a cleanse AND a buff."
+  - "Nether Swap has no line-of-sight requirement in many situations — abuse this for creative plays."
+
+warnings:
+  - "Rain extinguishes fire surfaces — coordinate with your Pyro mage before casting."
+  - "Electrified water stuns ALLIES too. Don't Rain + Chain Lightning near your melee fighters."
+  - "Closed Circuit is melee range — dangerous for a squishy mage. Use it carefully."
+  - "Thunderstorm hits random targets — risky if allies are nearby. Use only when enemies are isolated."
+
+notes:
+  - "Core identity: battlefield controller with strong damage and party support"
+  - "Aerotheurge provides the best utility spells in the game (Teleport, Nether Swap, Uncanny Evasion)"
+  - "Hydrosophist scales healing AND water/ice damage"
+  - "This is the most flexible build — can shift between damage, CC, and support each turn"

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stormchaser Build | Divinity: Original Sin 2</title>
+    <style>
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --accent: #e94560;
+            --accent-secondary: #533483;
+            --text-primary: #eaeaea;
+            --text-secondary: #a0a0a0;
+            --gold: #f4c430;
+            --green: #4ecca3;
+            --blue: #00d9ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .build-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+        }
+
+        .stat-card h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--accent-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2::before {
+            content: "◆";
+            color: var(--gold);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .priority-list {
+            list-style: none;
+        }
+
+        .priority-list li {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border-left: 3px solid var(--green);
+        }
+
+        .priority-list .number {
+            background: var(--accent);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .priority-list .content {
+            flex: 1;
+        }
+
+        .priority-list .name {
+            font-weight: bold;
+            color: var(--blue);
+        }
+
+        .priority-list .target {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .priority-list .desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .talent-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .talent-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .talent-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .talent-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-secondary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .talent-name {
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .talent-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .skills-section h4 {
+            color: var(--blue);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skills-section h4:first-child {
+            margin-top: 0;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--accent-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+        }
+
+        .skill-tag.core {
+            background: var(--accent);
+            font-weight: bold;
+        }
+
+        .playstyle-box {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--accent-secondary) 100%);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .turn-example {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .turn-example h4 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .equip-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .equip-item .type {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .equip-item .name {
+            color: var(--gold);
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .equip-item .stats {
+            color: var(--green);
+            font-size: 0.9rem;
+        }
+
+        .equip-item .notes {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .tip-box {
+            background: linear-gradient(90deg, rgba(78, 204, 163, 0.1), transparent);
+            border-left: 4px solid var(--green);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .tip-box strong {
+            color: var(--green);
+        }
+
+        .warning-box {
+            background: linear-gradient(90deg, rgba(233, 69, 96, 0.1), transparent);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .warning-box strong {
+            color: var(--accent);
+        }
+
+        .synergy-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .synergy-card p {
+            margin-bottom: 0.5rem;
+        }
+
+        .notes-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .notes-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .notes-list li::before {
+            content: "▸";
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--accent-secondary);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Stormchaser</h1>
+        </header>
+        <div class="build-overview">
+            <div class="stat-card">
+                <h3>Race</h3>
+                <div class="value">Lizard</div>
+            </div>
+            <div class="stat-card">
+                <h3>Starting Class</h3>
+                <div class="value">Enchanter</div>
+            </div>
+            <div class="stat-card">
+                <h3>Primary Attribute</h3>
+                <div class="value">Intelligence</div>
+            </div>
+        </div>
+        <section>
+            <h2>Why This Build Works</h2>
+            <div class="card">
+                <p>The Stormchaser is the ultimate crowd-controller and magic damage dealer. Aerotheurge
+provides Teleportation (the best utility spell in the game), chain lightning for AoE
+damage, and shocking/stunned CC. Hydrosophist adds frozen/chilled CC, the best healing
+in the game, and Armour of Frost for magic armour restoration. Together they create
+a mage that can lock down entire encounters while dealing respectable damage and keeping
+the party alive. This build also provides Teleport and Nether Swap — two of the most
+impactful repositioning tools in the game.</p><br>
+            </div>
+        </section>
+        <section>
+            <h2>Attributes</h2>
+            <div class="card">
+                <ul class="priority-list">
+                    <li>
+                        <span class="number">1</span>
+                        <div class="content">
+                            <span class="name">Intelligence</span>
+                            <span class="target">→ 40</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">2</span>
+                        <div class="content">
+                            <span class="name">Wits</span>
+                            <span class="target">→ Dump remaining</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">3</span>
+                        <div class="content">
+                            <span class="name">Memory</span>
+                            <span class="target">→ As needed</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">4</span>
+                        <div class="content">
+                            <span class="name">Constitution</span>
+                            <span class="target">→ As needed</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section>
+            <h2>Abilities (Priority Order)</h2>
+            <div class="card">
+                <ul class="priority-list">
+                    <li>
+                        <span class="number">1</span>
+                        <div class="content">
+                            <span class="name">Aerotheurge</span>
+                            <span class="target">→ Max</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">2</span>
+                        <div class="content">
+                            <span class="name">Hydrosophist</span>
+                            <span class="target">→ 5</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">3</span>
+                        <div class="content">
+                            <span class="name">Warfare</span>
+                            <span class="target">→ Dump remaining</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">4</span>
+                        <div class="content">
+                            <span class="name">Scoundrel</span>
+                            <span class="target">→ 2</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">5</span>
+                        <div class="content">
+                            <span class="name">Necromancer</span>
+                            <span class="target">→ 1</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="number">6</span>
+                        <div class="content">
+                            <span class="name">Polymorph</span>
+                            <span class="target">→ 1</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section>
+            <h2>Talents</h2>
+            <div class="card">
+                <div class="talent-grid">
+                    <div class="talent-item">
+                        <div class="talent-icon">🔮</div>
+                        <div>
+                            <div class="talent-name">Savage Sortilege</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🌊</div>
+                        <div>
+                            <div class="talent-name">Elemental Affinity</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">💥</div>
+                        <div>
+                            <div class="talent-name">Hothead</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">🎯</div>
+                        <div>
+                            <div class="talent-name">Far Out Man</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">♟️</div>
+                        <div>
+                            <div class="talent-name">The Pawn</div>
+                        </div>
+                    </div>
+                    <div class="talent-item">
+                        <div class="talent-icon">📈</div>
+                        <div>
+                            <div class="talent-name">Bigger and Better</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Skills</h2>
+            <div class="two-column">
+                <div class="card skills-section">
+                    <h4>Core Skills</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag core">Teleportation</span>
+                        <span class="skill-tag core">Nether Swap</span>
+                        <span class="skill-tag core">Chain Lightning</span>
+                        <span class="skill-tag core">Closed Circuit</span>
+                        <span class="skill-tag core">Pressure Spike</span>
+                        <span class="skill-tag core">Armour of Frost</span>
+                        <span class="skill-tag core">Restoration</span>
+                        <span class="skill-tag core">Rain</span>
+                    </div>
+                </div>
+                <div class="card skills-section">
+                    <h4>Optional / Situational</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag">Favourable Wind</span>
+                        <span class="skill-tag">Blinding Radiance</span>
+                        <span class="skill-tag">Shocking Touch</span>
+                        <span class="skill-tag">Electric Discharge</span>
+                        <span class="skill-tag">Superconductor</span>
+                        <span class="skill-tag">Thunderstorm</span>
+                        <span class="skill-tag">Evasive Aura</span>
+                        <span class="skill-tag">Hail Strike</span>
+                        <span class="skill-tag">Winter Blast</span>
+                        <span class="skill-tag">Ice Fan</span>
+                        <span class="skill-tag">Deep Freeze</span>
+                        <span class="skill-tag">Global Cooling</span>
+                        <span class="skill-tag">Healing Ritual</span>
+                        <span class="skill-tag">Adrenaline</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Playstyle</h2>
+            <div class="playstyle-box">
+                <div class="turn-example">
+                    <h4>Control Opener</h4>
+                    <p>Rain (creates water surfaces everywhere) → Chain Lightning or Closed Circuit
+to shock/stun enemies standing in water. Teleport dangerous enemies into
+clusters or off high ground. Nether Swap to reposition allies or put
+an enemy in a terrible position.</p>
+                </div>
+                <div class="turn-example">
+                    <h4>Damage Turn</h4>
+                    <p>Chain Lightning (bounces between targets) → Pressure Spike (detonates
+water/blood for bonus damage) → auto-attack with Air staff. With
+Elemental Affinity (stand in electrified water), Aero spells cost
+1 less AP for insane spell chains.</p>
+                </div>
+                <div class="turn-example">
+                    <h4>Support Turn</h4>
+                    <p>Armour of Frost on an ally about to get CC&#x27;d → Restoration for HP →
+Favourable Wind for party movement speed. Rain to extinguish fire
+surfaces burning your melee allies. This build flexes between
+damage and support as needed.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Equipment</h2>
+            <div class="card">
+                <div class="equipment-grid">
+                    <div class="equip-item">
+                        <div class="type">Weapon</div>
+                        <div class="name">Staff (Air or Water)</div>
+                        <div class="stats">+Intelligence, +Aerotheurge, +Crit Chance, +Warfare</div>
+                        <div class="notes">Air staff for consistent damage type; Water staff for healing bonus.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Armor</div>
+                        <div class="name">Intelligence Robes</div>
+                        <div class="stats">+Intelligence, +Aerotheurge, +Hydrosophist, +Wits</div>
+                        <div class="notes">This build benefits from both Aero and Hydro bonuses on gear.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Helmet</div>
+                        <div class="name">Intelligence Hat</div>
+                        <div class="stats">+Intelligence, +Wits, +Aerotheurge</div>
+                        <div class="notes">Wits for crit and initiative — controlling initiative order is powerful for CC.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Accessories</div>
+                        <div class="name">Rings/Amulet with +Aero or +Hydro</div>
+                        <div class="stats">+Intelligence, +Aerotheurge, +Hydrosophist, +Crit Chance</div>
+                        <div class="notes">Teleportation Gloves (Fort Joy) are best-in-slot for a long time.</div>
+                    </div>
+                    <div class="equip-item">
+                        <div class="type">Boots</div>
+                        <div class="name">Intelligence Boots</div>
+                        <div class="stats">+Intelligence, +Movement Speed</div>
+                        <div class="notes">Movement helps position for Closed Circuit (melee range AoE).</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Party Synergy</h2>
+            <div class="synergy-card">
+                <p>The Stormchaser is the most versatile party member — it deals magic damage, heals,
+buffs, and controls the battlefield. Pairs perfectly with the Pyro/Geo Mage for
+a full magic damage core. The Summoner benefits from rain/water surfaces (water
+Incarnate). Be careful — Rain extinguishes fire, so coordinate with your Pyro mage.
+The Stormchaser&#x27;s healing and Armour of Frost support keep the Eternal Warrior
+alive during the early turns before self-healing kicks in.</p>
+            </div>
+        </section>
+        <section>
+            <h2>Tips</h2>
+            <div class="tip-box">
+                <strong>Tip:</strong> Teleportation is the best spell in the game. Use it to cluster enemies for AoE, drop enemies off cliffs, or rescue allies.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Rain + any lightning spell = stunned enemies standing in water. This combo trivializes many encounters.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Elemental Affinity works with electrified water — stand in shocked water for -1 AP on Aero spells.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Pressure Spike deals bonus damage based on the surface — water and blood surfaces give huge bonuses.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Armour of Frost removes frozen/stunned/shocked from allies — it&#x27;s a cleanse AND a buff.
+            </div>
+            <div class="tip-box">
+                <strong>Tip:</strong> Nether Swap has no line-of-sight requirement in many situations — abuse this for creative plays.
+            </div>
+        </section>
+        <section>
+            <h2>Warnings</h2>
+            <div class="warning-box">
+                <strong>Warning:</strong> Rain extinguishes fire surfaces — coordinate with your Pyro mage before casting.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Electrified water stuns ALLIES too. Don&#x27;t Rain + Chain Lightning near your melee fighters.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Closed Circuit is melee range — dangerous for a squishy mage. Use it carefully.
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Thunderstorm hits random targets — risky if allies are nearby. Use only when enemies are isolated.
+            </div>
+        </section>
+        <section>
+            <h2>Build Notes</h2>
+            <div class="card">
+                <ul class="notes-list">
+                    <li>Core identity: battlefield controller with strong damage and party support</li>
+                    <li>Aerotheurge provides the best utility spells in the game (Teleport, Nether Swap, Uncanny Evasion)</li>
+                    <li>Hydrosophist scales healing AND water/ice damage</li>
+                    <li>This is the most flexible build — can shift between damage, CC, and support each turn</li>
+                </ul>
+            </div>
+        </section>
+        <footer>
+            <p>Stormchaser</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Divinity: Original Sin 2</p>
+        </footer>
+    </div>
+</body>
+</html>

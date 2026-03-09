@@ -1,0 +1,148 @@
+name: "Pyro/Geo Mage"
+character: ""
+race: "Lizard"
+starting_class: "Wizard"
+primary_attr: "intelligence"
+
+description: |
+  The Pyro/Geo Mage is the premier magic damage dealer in DOS2. Pyrokinetic provides
+  explosive AoE fire damage and powerful buffs (Haste, Peace of Mind), while Geomancer
+  adds physical armour buffs (Fortify), poison/oil surfaces for combo detonations, and
+  access to the devastating Pyroclastic Eruption source skill. With Savage Sortilege,
+  your spells can crit — and with Elemental Affinity, standing in fire reduces all Pyro
+  spell costs by 1 AP. Lizard is ideal for the fire resistance racial and Spellsong, but
+  Elf (Flesh Sacrifice AP) works great too.
+
+attributes:
+  intelligence:
+    target: 40
+    priority: 1
+  wits:
+    target: "dump"
+    priority: 2
+  memory:
+    target: "as_needed"
+    priority: 3
+  constitution:
+    target: "as_needed"
+    priority: 4
+
+abilities:
+  pyrokinetic:
+    target: "max"
+    priority: 1
+  geomancer:
+    target: 5
+    priority: 2
+  warfare:
+    target: "dump"
+    priority: 3
+  scoundrel:
+    target: 2
+    priority: 4
+  polymorph:
+    target: 1
+    priority: 5
+  necromancer:
+    target: 1
+    priority: 6
+
+talents:
+  - "Savage Sortilege"
+  - "Elemental Affinity"
+  - "Hothead"
+  - "Far Out Man"
+  - "Executioner"
+  - "Bigger and Better"
+
+skills_core:
+  - "Fireball"
+  - "Laser Ray"
+  - "Ignition"
+  - "Searing Daggers"
+  - "Peace of Mind"
+  - "Haste"
+  - "Fossil Strike"
+  - "Fortify"
+
+skills_optional:
+  - "Spontaneous Combustion"
+  - "Supernova"
+  - "Fire Whip"
+  - "Meteor Shower"
+  - "Corpse Explosion"
+  - "Epidemic of Fire"
+  - "Impalement"
+  - "Worm Tremor"
+  - "Pyroclastic Eruption"
+  - "Reactive Armour"
+  - "Deploy Mass Traps"
+  - "Adrenaline"
+
+playstyle:
+  - title: "Opener"
+    description: |
+      Peace of Mind → Haste on self or ally → position near fire surface
+      (create one with Ignition or Laser Ray). With Elemental Affinity active,
+      all Pyro spells cost 1 less AP — this is where the build goes from
+      strong to broken.
+  - title: "Nuke Turn"
+    description: |
+      Fireball (2 AP with EA) → Laser Ray (1 AP with EA) → Searing Daggers
+      (1 AP with EA) → Spontaneous Combustion on a burning target for bonus
+      damage. Everything crits with Savage Sortilege + high Wits.
+  - title: "Source Turn"
+    description: |
+      Meteor Shower (massive AoE fire) or Pyroclastic Eruption (physical damage
+      that scales with Int + Geo — hits everything on the battlefield). These
+      source skills can end entire encounters.
+
+equipment:
+  - slot: "Weapon"
+    name: "Staff (Fire or Earth)"
+    stats: "+Intelligence, +Pyrokinetic, +Crit Chance, +Warfare"
+    notes: "Staff attacks scale with Intelligence and deal elemental damage. Fire staff for consistency."
+  - slot: "Armor"
+    name: "Intelligence Robes"
+    stats: "+Intelligence, +Pyrokinetic, +Geomancer, +Wits"
+    notes: "Prioritize magic damage bonuses over armour values."
+  - slot: "Helmet"
+    name: "Intelligence Hat"
+    stats: "+Intelligence, +Wits, +Pyrokinetic"
+    notes: "Wits is your secondary stat for crits and initiative."
+  - slot: "Accessories"
+    name: "Rings/Amulet with +Pyro or +Geo"
+    stats: "+Intelligence, +Pyrokinetic, +Geomancer, +Crit Chance"
+    notes: "Amulet with Pyro/Geo skills gives free extra spell access."
+  - slot: "Boots"
+    name: "Intelligence Boots"
+    stats: "+Intelligence, +Movement Speed"
+    notes: "Look for +Geomancer for Fortify value."
+
+party_synergy: |
+  The Pyro/Geo Mage deals almost exclusively magic damage, so pair with another
+  magic damage dealer (Stormchaser or Blood Mage) for stripping magic armour
+  efficiently. Avoid pairing with physical builds that rely on oil/poison surfaces
+  — fire detonates them and can harm allies. A Summoner can create a fire Incarnate
+  on the burning surfaces. The Tidalist healer provides Armour of Frost to protect
+  allies from your own fire surfaces.
+
+tips:
+  - "Elemental Affinity is THE talent for this build — standing in fire makes Pyro spells cost 1 less AP."
+  - "Savage Sortilege + high Wits lets your spells crit for 150-200% damage. This is multiplicative with Pyro scaling."
+  - "Ignition costs 1 AP (0 with EA) and creates a fire surface — use it to activate EA cheaply."
+  - "Corpse Explosion scales with the corpse's max HP, not your stats — it's devastating on beefy enemy corpses."
+  - "Fossil Strike creates an oil surface that you can then ignite with any fire spell for combo detonation."
+  - "Warfare scales ALL damage including spells when using a staff — dump points here after Pyro is maxed."
+
+warnings:
+  - "Fire damages allies too. Be extremely careful with Fireball and Meteor Shower placement."
+  - "Enemies with high fire resistance (undead, fire-type enemies) will shrug off most of your damage."
+  - "Oil surfaces slow allies — don't drop Fossil Strike on your melee fighters."
+  - "This build is squishy. If enemies close in, you need Fortify + positioning or you're dead."
+
+notes:
+  - "Core identity: AoE magic damage dealer with battlefield control via surfaces"
+  - "Pyrokinetic directly increases fire damage — each point adds 5%"
+  - "Geomancer increases earth/poison damage and Fortify value"
+  - "Warfare increases ALL damage when you have a staff equipped — this is the dump stat after Pyro"
