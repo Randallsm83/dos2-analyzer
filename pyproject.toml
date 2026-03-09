@@ -1,0 +1,18 @@
+[project]
+name = "dos2-analyzer"
+version = "0.1.0"
+description = "Divinity: Original Sin 2 save file analyzer and build optimizer"
+requires-python = ">=3.12"
+dependencies = [
+    "lxml>=5.0",
+    "click>=8.0",
+    "rich>=13.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+dos2-analyzer = "dos2_analyzer.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
