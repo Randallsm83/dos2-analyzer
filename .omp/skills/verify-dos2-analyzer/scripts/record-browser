@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Stand-in for a web browser: records the URL dos2-analyzer asked to open instead of opening it.
+echo "$1" >>"${DOS2_VERIFY_OPEN_LOG:?DOS2_VERIFY_OPEN_LOG not set}"

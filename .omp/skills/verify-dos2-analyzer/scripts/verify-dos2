@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Verification harness for the dos2-analyzer CLI. Usage: verify-dos2 {launch|doctor|run|cleanup} ...
+set -euo pipefail
+
+REPO="$(cd "$(dirname "$0")/../../../.." && pwd)"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/verify-dos2-analyzer"
+VENV="$STATE/venv"
+WORK="$STATE/work"
+EVIDENCE="$STATE/evidence"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+
+die() { echo "verify-dos2: $*" >&2; exit 1; }
+
+cmd_launch() {
+  command -v uv >/dev/null || die "uv not on PATH (source ~/.config/zsh/agent-env.zsh first)"
+  mkdir -p "$STATE" "$WORK" "$EVIDENCE"
+  [[ -x "$VENV/bin/python" ]] || uv venv --quiet --python 3.12 "$VENV"
+  # Installs only the dependencies listed in pyproject.toml; the checkout itself is never built or written.
+  uv pip install --quiet --python "$VENV/bin/python" -r "$REPO/pyproject.toml"
+  echo "READY venv=$VENV repo=$REPO"
+}
+
+cmd_doctor() {
+  local ok=1
+  [[ -x "$VENV/bin/python" ]] || { echo "FAIL venv missing: run 'verify-dos2 launch'"; exit 1; }
+  echo "python: $("$VENV/bin/python" -c 'import sys; print(sys.version.split()[0])')"
+  "$VENV/bin/python" -c 'import sys; sys.exit(sys.version_info < (3, 12))' || { echo "FAIL python < 3.12"; ok=0; }
+  local mod
+  mod="$(cd "$WORK" && PYTHONPATH="$REPO" PYTHONDONTWRITEBYTECODE=1 "$VENV/bin/python" -c 'import dos2_analyzer, lxml, click, rich, yaml; print(dos2_analyzer.__file__)' 2>&1)" || { echo "FAIL import: $mod"; ok=0; }
+  [[ "$mod" == "$REPO/dos2_analyzer/"* ]] && echo "package: $mod" || { echo "FAIL package not loaded from checkout: $mod"; ok=0; }
+  echo "checkout: $(git -C "$REPO" rev-parse --short HEAD) ($(git -C "$REPO" status --porcelain | wc -l | tr -d ' ') dirty entries, left untouched)"
+  (cd "$WORK" && PYTHONPATH="$REPO" PYTHONDONTWRITEBYTECODE=1 "$VENV/bin/python" -m dos2_analyzer.cli --help | grep -q -- '--party') \
+    && echo "cli: --help OK" || { echo "FAIL cli --help"; ok=0; }
+  # Save-backed features need both of these; the party guide does not.
+  local divine="$HOME/.local/share/lslib/ExportTool/Packed/Tools/Divine.exe"
+  local saves="$HOME/Documents/Larian Studios/Divinity Original Sin 2 Definitive Edition/PlayerProfiles"
+  [[ -f "$divine" ]] && echo "divine: present" || echo "divine: MISSING ($divine) -> save features unavailable"
+  [[ -d "$saves" ]] && echo "saves: present" || echo "saves: MISSING ($saves) -> save features unavailable"
+  ((ok)) && echo "DOCTOR OK" || { echo "DOCTOR FAIL"; exit 1; }
+}
+
+# run <label> [cli args...]: one CLI invocation in an isolated cwd, captured into evidence/<label>-<ts>/
+cmd_run() {
+  [[ $# -ge 1 ]] || die "usage: verify-dos2 run <label> [dos2-analyzer args...]"
+  local label="$1"; shift
+  local ts out cwd rc
+  ts="$(date +%Y%m%d-%H%M%S)"
+  out="$EVIDENCE/$label-$ts"
+  cwd="$WORK/$label-$ts"
+  mkdir -p "$out" "$cwd"
+  git -C "$REPO" status --porcelain >"$out/git-status.before"
+  printf '%q ' python -m dos2_analyzer.cli "$@" >"$out/cmd.txt"; echo >>"$out/cmd.txt"
+  echo "cwd: $cwd" >>"$out/cmd.txt"
+  set +e
+  # BROWSER points webbrowser.open at a recorder instead of a real browser.
+  # FORCE_COLOR (set in agent shells) would make Rich emit ANSI codes and spinners into the capture.
+  (cd "$cwd" && env -u FORCE_COLOR -u CLICOLOR_FORCE PYTHONPATH="$REPO" PYTHONDONTWRITEBYTECODE=1 COLUMNS=120 \
+     BROWSER="$HERE/record-browser" DOS2_VERIFY_OPEN_LOG="$out/browser-open.log" \
+     "$VENV/bin/python" -m dos2_analyzer.cli "$@" >"$out/stdout.txt" 2>"$out/stderr.txt")
+  rc=$?
+  set -e
+  echo "$rc" >"$out/exit_code"
+  git -C "$REPO" status --porcelain >"$out/git-status.after"
+  (cd "$cwd" && find . -type f) >"$out/files-created.txt"
+  if [[ -s "$out/files-created.txt" ]]; then mkdir -p "$out/files" && cp -R "$cwd/." "$out/files/"; fi
+  echo "exit=$rc evidence=$out"
+  if ! diff -q "$out/git-status.before" "$out/git-status.after" >/dev/null; then
+    echo "WARNING: checkout status changed during run (see git-status.before/after)"
+  fi
+}
+
+cmd_cleanup() {
+  rm -rf "$VENV" "$WORK"
+  echo "removed venv and work dirs; evidence kept at $EVIDENCE"
+  if [[ -d "$EVIDENCE" ]]; then find "$EVIDENCE" -maxdepth 1 -mindepth 1 -type d | sort; fi
+}
+
+case "${1:-}" in
+  launch)  cmd_launch ;;
+  doctor)  cmd_doctor ;;
+  run)     shift; cmd_run "$@" ;;
+  cleanup) cmd_cleanup ;;
+  *) die "usage: verify-dos2 {launch|doctor|run <label> [args...]|cleanup}" ;;
+esac
