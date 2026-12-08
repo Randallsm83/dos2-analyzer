@@ -11,6 +11,7 @@ DOS2 Save Analyzer is a Python CLI tool that reads Divinity: Original Sin 2 `.ls
 - **Python 3.12+** (via mise)
 - **lslib Divine.exe** at `~/.local/share/lslib/ExportTool/Packed/Tools/Divine.exe` — used to extract `.lsv` save archives and convert `.lsf` → `.lsx` (XML)
 - **DOS2 save files** auto-discovered from `~/Documents/Larian Studios/Divinity Original Sin 2 Definitive Edition/PlayerProfiles/`
+- **Windows host** — `extractor.py` runs `Divine.exe` directly via `subprocess` (no wine/mono wrapper), so save extraction does not work as-is on macOS or Linux
 
 ## Build & Run Commands
 
@@ -23,13 +24,14 @@ python -m dos2_analyzer.cli
 
 # CLI entry point (after install)
 dos2-analyzer
+dos2-analyzer --list
 dos2-analyzer --optimize
 dos2-analyzer --save QuickSave --character Fane --optimize
-dos2-analyzer --party builds/parties/magic_and_blades.yaml --save QuickSave --html auto
+dos2-analyzer --party builds/parties/example.yaml --save QuickSave --html auto
 dos2-analyzer --build builds/ranger.yaml --character Sebille
 ```
 
-There is no linter, formatter, or test runner configured. The `tests/` directory exists but is empty. No CI/CD pipeline exists.
+There is no linter, formatter, or test runner configured. There is no `tests/` directory. No CI/CD pipeline exists.
 
 ## Dependencies
 
@@ -57,7 +59,7 @@ The CLI orchestrates a linear pipeline:
 
 ### Build Guide System
 
-Build guides live in `builds/` as YAML files defining target attributes, abilities, talents, core/optional skills, equipment, playstyle turns, and party synergy notes. Party compositions are defined in `builds/parties/` as YAML files mapping character names to build filenames. The `builds/generate_html.py` script converts YAML guides into styled standalone HTML pages.
+Build guides live in `builds/` as YAML files defining target attributes, abilities, talents, core/optional skills, equipment, playstyle turns, and party synergy notes. Party compositions are defined in `builds/parties/` as YAML files mapping character names to build filenames; only `example.yaml` is tracked, the rest are gitignored. The `builds/generate_html.py` script converts YAML guides into styled standalone HTML pages.
 
 ### DOS2-Specific Parsing Details
 
